@@ -1,0 +1,27 @@
+﻿{
+  "core_languages": ["python", "sql", "javascript", "php", "c#", "html", "css"],
+  "frameworks_and_tools": ["react", "django", "vue", "laravel", "express.js", "node.js", "github", "tableau", "figma", "docker"],
+  "domains": [
+    "data analysis",
+    "business intelligence",
+    "web development",
+    "rest api",
+    "cybersecurity",
+    "it support",
+    "data entry",
+    "qa",
+    "devops",
+    "ai",
+    "vibe coding"
+  ],
+  "target_roles": [
+    "vibe coder",
+    "ai systems developer",
+    "junior data analyst",
+    "data entry specialist",
+    "entry level",
+    "it support level 1",
+    "qa tester",
+    "full stack developer"
+  ]
+}
