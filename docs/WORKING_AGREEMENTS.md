@@ -7,7 +7,9 @@ It serves as a shared reference for both the project owner and the AI assistant.
 
 We create a Git commit whenever one logical, tested piece of functionality is completed.
 
-We do not commit merely because a day has passed, and we do not postpone all commits until the end of a sprint.
+Commits must be regular as well as logically scoped. The minimum cadence is one commit per active development day. Aim to merge at least one completed, reviewed, green change into `main` each week when work is ready. For the current short MVP timebox, integrate each completed vertical slice as soon as it has passed review and all required checks; do not wait unnecessarily until the end.
+
+Cadence never overrides quality: do not merge incomplete or failing work into `main` merely to meet a calendar target.
 
 The purpose is to:
 - Keep Git history clean and understandable.
@@ -61,9 +63,14 @@ After GREEN, assess whether refactoring is useful.
 - **Refactor after merge:** create a separate refactoring branch from the updated `main`. Make the refactoring as an independent change, verify behavior with the existing and any necessary additional tests, run the quality checks, and submit a separate PR for review and merge. If the refactor requires new or changed tests, write and run those tests first, following RED → GREEN → REFACTOR.
 
 ### Branch lifecycle
-- Feature and refactoring branches may temporarily contain intentional RED-stage commits.
-- `main` must contain only completed changes whose required tests and quality checks pass.
-- After a PR has been reviewed, approved, merged, and verified, its working branch is normally deleted. Keep follow-up work as a backlog item; create a new branch from the updated `main` when that work begins.
+- Feature and refactoring branches may temporarily contain intentional RED-stage commits and may therefore have failing test checks during the RED stage.
+- A RED-stage branch must never be merged into `main`. Complete GREEN, perform any required refactoring, and verify all required tests and quality checks before requesting merge approval.
+- `main` is the integration branch for reviewed, completed, verified, green changes only. It must not accept code with failing required tests or quality checks.
+- After the PR has been reviewed and the project owner has explicitly approved the merge, merge it into `main` only when the required checks are green.
+- After merge, update the local repository from `origin/main` (fetch and pull/fast-forward as appropriate) and verify that the local `main` is synchronized with the merged commit.
+- Once the merge and local synchronization are verified, normally delete the completed feature branch, both remotely and locally, unless it must be retained for a specific reason.
+- Start the next feature branch from the updated `main`. Do not base new feature work on a stale branch or leave completed feature branches around by default.
+- If refactoring is deferred until after merge, track it as follow-up work and create a dedicated refactoring branch from the updated `main` when it is scheduled.
 
 ### Definition of a completed implementation commit
 
@@ -89,15 +96,19 @@ Each logically complete and independently verifiable development unit must have 
 ### Sequential development workflow
 
 1. Select one clearly defined backlog item or logical development unit.
-2. Implement only the changes belonging to that unit.
-3. Run relevant tests, Ruff lint and formatting checks.
-4. Review the complete diff and staged files.
-5. Create a descriptive commit.
-6. Push the feature branch and create a pull request targeting `main`.
-7. Review the pull request and verify that CI passes.
-8. Merge the pull request only with the project owner's explicit approval.
-9. Synchronize the local `main` branch with `origin/main`.
-10. Start the next logical development unit from the updated `main`.
+2. Confirm that work is being done on a dedicated feature branch created from the latest `main`; never develop directly on `main`.
+3. Follow RED → GREEN → REFACTOR on that branch. Commit the RED tests first, then the GREEN implementation, and any refactoring separately.
+4. Commit regularly: at least once on each active development day. Keep commits small, descriptive, and limited to one logical change.
+5. Once the feature is GREEN and ready, run all required tests, Ruff lint and formatting checks; review the complete diff and the exact files included.
+6. Push the feature branch and create/update its pull request targeting `main`.
+7. Review the PR, its test results, quality checks, scope, and diff. RED-stage failures are acceptable only while developing on the side branch; they are not acceptable merge conditions.
+8. The project owner explicitly approves the merge after review. The assistant must not merge without that approval.
+9. Merge only when all required tests and quality checks pass. Never merge RED or otherwise failing code into `main`.
+10. Fetch and synchronize the local repository with the newly updated `origin/main`; verify the merged commit is present locally.
+11. Delete the completed feature branch locally and remotely once the merge and synchronization are verified, unless there is a specific reason to retain it.
+12. Create the next feature branch from the updated local `main` and repeat the same workflow.
+
+Aim for at least one completed, reviewed, green merge into `main` per week when a change is ready. For the current two-day MVP push, merge each finished and verified vertical slice promptly after review and explicit approval. Never force a merge just to satisfy the cadence.
 
 ### Pull request requirements
 
@@ -105,7 +116,7 @@ Each logically complete and independently verifiable development unit must have 
 - Keep pull requests small enough to review and understand.
 - Explain the purpose, implementation and testing in every pull request description.
 - Preserve a sequential and understandable Git history.
-- Do not start the next unit before the previous pull request has been merged.
+- Do not start the next feature unit before the previous pull request has been merged, the local `main` has been synchronized, and the previous working branch has been retired (unless intentionally retained).
 
 ### Team synchronization
 
