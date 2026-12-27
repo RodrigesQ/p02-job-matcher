@@ -66,10 +66,14 @@ After GREEN, assess whether refactoring is useful.
 - Feature and refactoring branches may temporarily contain intentional RED-stage commits and may therefore have failing test checks during the RED stage.
 - A RED-stage branch must never be merged into `main`. Complete GREEN, perform any required refactoring, and verify all required tests and quality checks before requesting merge approval.
 - `main` is the integration branch for reviewed, completed, verified, green changes only. It must not accept code with failing required tests or quality checks.
-- After the PR has been reviewed and the project owner has explicitly approved the merge, merge it into `main` only when the required checks are green.
-- After merge, update the local repository from `origin/main` (fetch and pull/fast-forward as appropriate) and verify that the local `main` is synchronized with the merged commit.
-- Once the merge and local synchronization are verified, normally delete the completed feature branch, both remotely and locally, unless it must be retained for a specific reason.
-- Start the next feature branch from the updated `main`. Do not base new feature work on a stale branch or leave completed feature branches around by default.
+- Before starting or continuing work, fetch the latest remote state and verify the base branch. Never assume that a previously checked `main` is still current.
+- A feature branch may contain intentional RED-stage commits. This is valid only on the working branch; it must never be merged into `main`.
+- Before moving from RED to GREEN, synchronize the feature branch with the latest `main` and inspect all incoming commits and file changes. Resolve conflicts deliberately, then rerun the tests and confirm that the RED tests still fail for the intended reason.
+- Before requesting merge, fetch and compare against `origin/main` again. If `main` has advanced, incorporate its changes into the feature branch, inspect the result, and rerun all required checks.
+- After the PR has been reviewed and the project owner has explicitly approved the merge, merge it into `main` only when the required tests and quality checks are green.
+- After every merge into `main`, fetch and update the local `main` (fast-forward only where appropriate), then verify that local `main` matches `origin/main` and contains the expected merge commit.
+- Do not delete local or remote branches unless the project owner explicitly approves that specific deletion.
+- Start the next feature branch from the verified, up-to-date `main`. Never base new feature work on a stale branch.
 - If refactoring is deferred until after merge, track it as follow-up work and create a dedicated refactoring branch from the updated `main` when it is scheduled.
 
 ### Definition of a completed implementation commit
@@ -93,22 +97,58 @@ Keep this document updated whenever a new working agreement is explicitly accept
 
 Each logically complete and independently verifiable development unit must have its own commit and pull request.
 
-### Sequential development workflow
+### Three-part workflow: documentation, implementation, and integration
 
-1. Select one clearly defined backlog item or logical development unit.
-2. Confirm that work is being done on a dedicated feature branch created from the latest `main`; never develop directly on `main`.
-3. Follow RED → GREEN → REFACTOR on that branch. Commit the RED tests first, then the GREEN implementation, and any refactoring separately.
-4. Commit regularly: at least once on each active development day. Keep commits small, descriptive, and limited to one logical change.
-5. Once the feature is GREEN and ready, run all required tests, Ruff lint and formatting checks; review the complete diff and the exact files included.
-6. Push the feature branch and create/update its pull request targeting `main`.
-7. Review the PR, its test results, quality checks, scope, and diff. RED-stage failures are acceptable only while developing on the side branch; they are not acceptable merge conditions.
-8. The project owner explicitly approves the merge after review. The assistant must not merge without that approval.
-9. Merge only when all required tests and quality checks pass. Never merge RED or otherwise failing code into `main`.
-10. Fetch and synchronize the local repository with the newly updated `origin/main`; verify the merged commit is present locally.
-11. Delete the completed feature branch locally and remotely once the merge and synchronization are verified, unless there is a specific reason to retain it.
-12. Create the next feature branch from the updated local `main` and repeat the same workflow.
+Every functional increment follows the three parts below. **Part 1 contains two separate workstreams:** an approved documentation change intended for `main`, and a separate feature branch that may contain RED tests. They must never be combined into one PR.
 
-Aim for at least one completed, reviewed, green merge into `main` per week when a change is ready. For the current two-day MVP push, merge each finished and verified vertical slice promptly after review and explicit approval. Never force a merge just to satisfy the cadence.
+#### Part 1 — approved documentation and separate RED test branch
+
+**Workstream A — documentation branch targeting `main`:**
+1. Fetch the latest remote state and confirm the current `main` commit.
+2. Create a dedicated documentation branch from that `main`.
+3. Update the relevant approved project documents. Keep collaboration rules in `WORKING_AGREEMENTS.md`, current project/agent context in `PROJECT_HANDOVER.md`, and product scope in the requirements documents.
+4. Review consistency and scope. The documentation PR must not contain feature implementation or intentional RED tests.
+5. Run the applicable checks, create/update a documentation-only PR, and obtain the project owner's explicit approval before merging.
+6. Merge documentation into `main` only after the required checks pass.
+
+**Workstream B — feature branch with RED tests only:**
+1. Create a separate feature branch from the latest `main`; never work directly on `main`.
+2. Write the tests for the agreed functional increment before production implementation.
+3. Run the tests and verify that they fail for the intended reason.
+4. Commit the RED tests separately on the feature branch. The branch may be red at this stage.
+5. Do not open a merge-ready PR or merge this RED state into `main`. Keep the documentation PR and functional PR separate.
+
+**Reconcile the two workstreams before GREEN:**
+1. After the documentation PR is merged, fetch the latest `origin/main` and update the local `main`.
+2. Verify that local `main` matches `origin/main` and contains the documentation merge.
+3. Compare the feature branch with the newly updated `main`. Inspect all commits and file changes that arrived on `main`, including changes made by other contributors.
+4. Incorporate the latest `main` into the feature branch using a deliberate merge or rebase. Inspect and resolve conflicts; never overwrite or silently discard another contributor's changes.
+5. Rerun the relevant tests and verify that the RED tests still fail for the expected reason. Only then proceed to Part 2.
+
+#### Part 2 — GREEN and REFACTOR on the feature branch
+
+1. Implement the minimum production code needed to satisfy the RED tests.
+2. Run the relevant tests and verify GREEN. Commit the implementation separately from the RED test commit.
+3. Run the full applicable test suite, Ruff lint, and formatting checks.
+4. Assess refactoring only after GREEN. If needed, refactor on the same branch, rerun tests and quality checks, and commit the refactor separately.
+5. If refactoring is not needed immediately, record a specific follow-up in the backlog or technical-debt documentation.
+
+#### Part 3 — review, integration, and synchronization
+
+1. Review the complete PR diff, changed-file list, commit history, tests, and CI results.
+2. Immediately before merge, fetch and compare against the latest `origin/main`. If it has advanced since the last synchronization, incorporate those changes into the feature branch and rerun the required checks.
+3. Merge only when the feature branch is fully GREEN, all required quality checks pass, and the project owner explicitly approves. Never merge RED tests or failing implementation into `main`.
+4. After merge, fetch and update local `main`; verify that it matches `origin/main` and includes the expected merge commit.
+5. Only after that verification may the next feature branch be created from the updated `main`.
+6. Branch deletion is a separate action and requires the project owner's explicit approval.
+
+#### CI behavior during RED and documentation-only work
+
+- A feature branch with intentionally failing RED tests may have a failing test check. Keep that failure visible and explain that it is the expected TDD stage; never use blanket `continue-on-error`, disable tests, or weaken assertions to conceal it.
+- If a documentation/configuration branch contains no test files at all, the CI may explicitly report that pytest/coverage is skipped because there are no tests to run. This exception applies only to the absence of test files. Whenever test files exist, run them and fail the check if they fail.
+- A green CI result must never be manufactured by hiding real test failures.
+
+Aim for at least one completed, reviewed, green merge into `main` per week when a change is ready. For the current short MVP timebox, integrate each finished and verified vertical slice promptly after review and explicit approval. Never force a merge just to satisfy the cadence.
 
 ### Pull request requirements
 
