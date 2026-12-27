@@ -312,13 +312,13 @@ Neviens PR nav automātiski apstiprināts merge. Neveikt merge, commit, push vai
 8. Neveikt commit, push, PR merge vai zaru dzēšanu bez lietotāja skaidras atļaujas attiecīgajai darbībai.
 9. Dokumentācijas un funkcionalitātes darbiem vienmēr izmantot atsevišķus zarus un PR. RED testi drīkst atrasties tikai funkcionalitātes zarā, nekad `main`.
 10. Pēc katras `main` integrācijas atjaunot un pārbaudīt lokālo `main`; pirms GREEN un pirms funkcionalitātes merge salīdzināt darba zaru ar jaunāko `main` un iekļaut visas jaunās izmaiņas.
-9. PR pārskatīt pēc precīza diff; pārbaudīt testus, lint, formatēšanu un CI pirms merge ieteikuma.
-10. Pirms kļūdu labošanas pārbaudīt faktisko kļūdas izvadi.
-11. Neveikt nevajadzīgu arhitektūras pārplānošanu un neieviest mikroservisus MVP.
-12. Nepieņemt, ka darba sludinājumu portāls atļauj scraping. Pārbaudīt piekļuves nosacījumus un nepieciešamās atļaujas.
-13. Neizmantot maksas AI API kā obligātu lietotnes atkarību.
-14. Skaidri nošķirt izpildītos darbus, pārbaudītos faktus, atvērtos jautājumus un ieteikumus.
-15. Prioritāte ir strādājošs, demonstrējams portfolio produkts, nevis bezgalīga dokumentēšana.
+11. PR pārskatīt pēc precīza diff; pārbaudīt testus, lint, formatēšanu un CI pirms merge ieteikuma.
+12. Pirms kļūdu labošanas pārbaudīt faktisko kļūdas izvadi.
+13. Neveikt nevajadzīgu arhitektūras pārplānošanu un neieviest mikroservisus MVP.
+14. Nepieņemt, ka darba sludinājumu portāls atļauj scraping. Pārbaudīt piekļuves nosacījumus un nepieciešamās atļaujas.
+15. Neizmantot maksas AI API kā obligātu lietotnes atkarību.
+16. Skaidri nošķirt izpildītos darbus, pārbaudītos faktus, atvērtos jautājumus un ieteikumus.
+17. Prioritāte ir strādājošs, demonstrējams portfolio produkts, nevis bezgalīga dokumentēšana.
 
 # 12. Sākuma instrukcija nākamajam MI
 
