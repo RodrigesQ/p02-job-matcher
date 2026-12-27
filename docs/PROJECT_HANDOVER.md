@@ -2,7 +2,7 @@
 
 **Mērķis:** nodot citam MI visu būtisko kontekstu par projektu, līdzšinējiem lēmumiem un pašreizējo izstrādes stāvokli, lai darbu varētu turpināt bez atkārtotas plānošanas.
 
-**Pēdējais atjauninājums:** 2026-12-23
+**Pēdējais atjauninājums:** 2026-12-27
 
 ---
 
@@ -193,179 +193,91 @@ Kopējais Sprint 1 novērtējums: 19?
 
 #7 — Latvijas darba sludinājumu avota izvēle — ir Product backlog. To nepieciešams ieplānot, pirms sākam konkrētā avota integrāciju.
 
-# 8. Lokālā izstrādes vide
+# 8. Lokālā izstrādes vide un Git stāvoklis
 
-Operētājsistēma: Windows.
-
-Shell: Windows PowerShell 5.1.
+Operētājsistēma: Windows. Shell: Windows PowerShell 5.1.
 
 Projekta lokālā mape:
 
-`C:\Users\rodri\OneDrive\Documents\Portfolio_2026\02-job-matcher`
+`C:\\Users\\rodri\\OneDrive\\Documents\\Portfolio_2026\\02-job-matcher`
 
-Aktīvais Git zars:
+Projektam izvēlēta Python 3.12 vide. Lietotāja lokālajā terminālī iepriekš redzēta aktīva virtuālā vide `(.venv)`; lokālo vides stāvokli pirms turpmākām darbībām pārbauda pats lietotājs.
 
-`feat/hybrid-matcher-and-nva`
+**Git stāvoklis, kas pēdējo reizi apstiprināts 2026-12-27:**
 
-Pieejamās Python versijas:
-- Python 3.15.3 — `C:\Python315\python.exe`
-- Python 3.12 — `C:\Python312\python.exe`
-- Python 3.11 — `C:\Python311\python.exe`
+- Aktīvais lokālais zars: `feat/hybrid-matcher-and-nva`.
+- Lokālā zara HEAD: `2641e87` (`docs: define project documentation publication policy`).
+- Lokālais zars sakrīt ar `origin/feat/hybrid-matcher-and-nva`.
+- Atvērts PR #9: https://github.com/RodrigesQ/p02-job-matcher/pull/9
+- PR #9 mērķis ir `main`; tas pievieno validētu `Vacancy` domēna modeli un ar to saistītos testus.
+- PR #9 CI pēdējā pārbaudē bija veiksmīgs. PR nav mergeots.
+- Atsevišķs dokumentācijas zars: `docs/job-sources-and-mvp-scope`. Tas ir balstīts uz `main` un ietver tikai dokumentācijas izmaiņas: šo nodošanas dokumentu, darba vienošanās un MVP prasību dokumentu.
 
-Izstrādei izvēlēts Python 3.12.
+**Svarīgi par lokālajiem failiem:** 2026-12-27 `git status --short` uzrādīja vairākus neizsekotus lietotāja failus un mapes, tostarp `Japaerverš MD failos/`, `docs-audit-context.txt`, `docs-for-review.zip`, `docs/backlog/`, `docs/requirements/`, `scripts/` un `technology-review-input.txt`. Šis saraksts ir konkrētā brīža fiksācija, nevis garantēts pašreizējais pilnais saraksts. Šos materiālus nedrīkst dzēst, pārrakstīt, pārvietot, ignorēt, pievienot commit vai citādi mainīt bez lietotāja skaidras atļaujas. Pirms katras lokālas Git darbības atkārtoti pārbaudīt `git status --short`. Nekad neizmantot `git add .`.
 
-Esošais `pyproject.toml`:
+# 9. Pašreizējais tehniskais progress
 
-```toml
-[tool.ruff]
-line-length = 100
-target-version = "py311"
+**Repozitorijā jau ieviests (PR #9 zarā, vēl nav mergeots):**
 
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = ["src"]
-addopts = "-ra --cov=job_matcher --cov-report=term-missing"
-```
+- Projekta Python pakotnes sākotnējā struktūra.
+- Kanoniskais `Vacancy` Pydantic domēna modelis failā `src/job_matcher/domain/vacancy.py`.
+- Modeļa validācija: obligātie lauki, ISO 3166-1 alpha-2 valsts kods, koda normalizēšana uz lielajiem burtiem, ne-negatīvas algas vērtības un algu diapazona loģika.
+- Unit testi failā `tests/unit/test_vacancy.py`.
+- Pēdējā pārbaudē: 10 testi veiksmīgi; 100% pārklājums attiecībā pret tobrīd mērīto mazo koda apjomu. Šis pārklājums neapliecina visas lietotnes vai integrāciju gatavību.
+- CI konfigurācija GitHub Actions; PR #9 pārbaudē CI bija zaļš.
+- Atkarību un rīku konfigurācijas faili, tostarp `requirements.txt`, `pyproject.toml` un `pytest.ini`.
 
-Esošais `.gitignore` jau ignorē:
-- `__pycache__/`
-- `*.py[cod]`
-- `.pytest_cache/`
-- `.coverage`
-- `coverage.xml`
-- `.venv/`
-- `venv/`
-- `*.db`
-- `*.sqlite3`
-- `.env`
-- `exports/`
+**Vēl nav pierādīts kā ieviests pilnā MVP plūsmā:**
 
-Esošā projekta struktūra:
-- `.github/`
-- `config/`
-- `docs/`
-- `exports/`
-- `scripts/`
-- `src/job_matcher/`
-- `tests/`
-- `pyproject.toml`
-- `.gitignore`
+- CV faila ielāde un profila strukturēšana.
+- Reāla darba sludinājumu avota adapteris un dzīvu vakanču iegūšana.
+- Vakanču glabāšana un dublikātu apstrāde datubāzē.
+- Hibrīdā atbilstības aprēķināšana un izskaidrojami ranžēšanas iemesli.
+- Pilna Streamlit lietotāja plūsma un gala demonstrācija.
 
-`src/job_matcher/` un `tests/` pēdējās pārbaudes laikā bija tukši.
+Neuzskatīt plānotu vai dokumentētu funkciju par ieviestu, kamēr to neapstiprina kods, testi un demonstrējama darbība.
 
-GitHub Actions workflow eksistē:
+# 10. Integrācijas secība un nākamie soļi
 
-`.github/workflows/ci.yml`
+Lietotājs ir skaidri noteicis šādu secību:
 
-Tā saturs vēl nav pārbaudīts.
+1. **Vispirms dokumentācijas PR.** Pabeigt un pārskatīt zara `docs/job-sources-and-mvp-scope` izmaiņas. Pārbaudīt, ka PR ietver tikai paredzētos trīs dokumentācijas failus, pārbaudīt CI un iesniegt PR uz `main`. Merge tikai pēc lietotāja atsevišķa apstiprinājuma.
+2. **Pēc dokumentācijas PR — atgriezties pie PR #9.** Pārbaudīt aktuālo `main`, lokālo stāvokli un PR atšķirības. Atjaunināt `feat/hybrid-matcher-and-nva` pret aktuālo `main` ar drošu, pārbaudītu paņēmienu. Saglabāt visas lietotāja lokālās izmaiņas un neizsekotos failus. Atrisināt konfliktus tikai pēc to apskates. Atkārtoti palaist testus un CI. Merge tikai pēc lietotāja atsevišķa apstiprinājuma.
+3. **Tikai pēc abu PR integrēšanas** izveidot jaunu feature zaru no atjauninātā `main` nākamajam matching engine darbam. Tas ir nākamais izstrādes solis, nevis otra projekta vai koda versija.
 
-Pēdējā `git status --short` rezultātā bija šādi neizsekoti elementi:
+Esošos zarus nedzēst automātiski. Dzēšanu apsvērt tikai pēc merge un pārbaudes, ar lietotāja atļauju.
 
-```text
-?? docs/backlog/
-?? docs/requirements/
-?? scripts/
-?? technology-review-input.txt
-```
-
-Tie ir lietotāja projekta faili. Tos nedrīkst dzēst, pārrakstīt vai ignorēt bez lietotāja skaidras atļaujas.
-
-# 9. Pašreizējais izstrādes progress
-
-**Plānošana un Kanban:**
-- Astoņi GitHub Issues izveidoti.
-- Visi piešķirti `RodrigesQ`.
-- Etiķetes izveidotas un piešķirtas.
-- Estimate vērtības iestatītas.
-- Sprint 1 un Sprint 2 iterācijas izveidotas.
-- Kanban manuāli sakārtots.
-- Sprint 1 uzdevumiem piešķirts Sprint 1.
-
-**Tehniskā izstrāde:**
-- Python un projekta konfigurācija pārbaudīta.
-- Ruff un pytest konfigurācija eksistē.
-- Tukšas `src/job_matcher/` un `tests/` mapes.
-- Esošais CI workflow vēl jāpārbauda.
-- Virtuālā vide vēl nav izveidota.
-- Jaunas atkarības vēl nav instalētas.
-- Pirmais TDD tests vēl nav uzrakstīts.
-- Lietotnes kods vēl nav ieviests.
-
-# 10. Tūlīt nākamie soļi
-
-Lietotājam jau iedots šāds PowerShell komandu bloks, kuru viņš plāno izpildīt:
-
-```powershell
-# Izveido virtuālo vidi
-py -3.12 -m venv .venv
-
-# Aktivizē to
-.\.venv\Scripts\Activate.ps1
-
-# Pārbauda Python versiju
-python --version
-
-# Atjaunina pip
-python -m pip install --upgrade pip
-
-# Instalē sākuma atkarības
-python -m pip install streamlit sqlalchemy pydantic httpx python-dotenv pytest pytest-cov ruff
-```
-
-Pēc tam jāpārbauda:
-
-```powershell
-Get-Content .\.github\workflows\ci.yml
-python -m pip list
-git status --short
-```
-
-Šīs komandas vēl nav izpildītas — jāgaida lietotāja rezultāts.
-
-Tālāk:
-1. Pārbaudīt esošo CI.
-2. Pārskatīt `pyproject.toml` un papildināt to, saglabājot esošo konfigurāciju.
-3. Izveidot minimālu projekta struktūru.
-4. Sākt ar Vacancy modeļa TDD testiem.
-5. Ieviest modeli.
-6. Pievienot SQLite persistence slāni.
-7. Ieviest avotu adaptera līgumu.
-8. Sākt pirmo Latvijas vakances avota integrāciju.
-9. Izveidot minimālu Streamlit lietotni.
+Pēc integrācijas sākt MVP pa maziem, pārbaudāmiem uzdevumiem. Matching engine izstrādei obligāts TDD cikls: vispirms uzrakstīt testu un parādīt RED rezultātu, tad minimāli ieviest GREEN risinājumu, pēc tam REFACTOR. Nekad vienā solī nerakstīt gan testus, gan implementāciju.
 
 # 11. Darba noteikumi nākamajam MI
 
-Šie noteikumi ir īpaši svarīgi.
-
 **Lietotājs ir vienīgais izstrādātājs.** MI ir tehniskais palīgs, kas vada procesu, izskaidro lēmumus, sagatavo komandas un pārbauda rezultātus.
 
-1. Lietotājs pats izpilda PowerShell komandas.
-2. Neapgalvot, ka lokāli faili ir izmainīti vai pārbaudīti, ja lietotājs nav atsūtījis to saturu vai rezultātu.
+1. Lietotājs pats izpilda lokālās PowerShell komandas, ja vien nav skaidri dota atļauja citādi.
+2. Neapgalvot, ka lokāli faili ir izmainīti vai pārbaudīti, ja nav saņemts attiecīgais rezultāts.
 3. Dot konkrētas, izpildāmas PowerShell 5.1 komandas.
-4. Nepiedāvāt lielus, neskaidrus uzdevumu blokus, ja iespējams strādāt pa maziem pārbaudāmiem soļiem.
-5. Izmantot TDD — vispirms tests, tad implementācija.
-6. Neveikt nevajadzīgu arhitektūras pārplānošanu.
-7. Neieviest mikroservisus MVP.
-8. Neizdomāt vai nepamatoti pieņemt, ka kāds darba sludinājumu portāls atļauj scraping. Pārbaudīt avota piekļuves nosacījumus.
-9. Neizmantot maksas AI API kā obligātu lietotnes atkarību.
-10. Saglabāt esošos lietotāja failus un konfigurāciju.
-11. Pirms kļūdu labošanas pārbaudīt faktisko kļūdas izvadi.
-12. Skaidri nošķirt izpildītos darbus no ieteiktajiem darbiem.
-13. Neveikt Git commit vai push bez lietotāja skaidras atļaujas.
-14. Neveidot jaunus GitHub Issues vai mainīt Project struktūru bez atļaujas.
-15. Lietotājs vēlas pēc iespējas ātrāk iegūt strādājošu portfolio produktu, tāpēc prioritāte ir praktiska realizācija, nevis bezgalīga dokumentēšana.
+4. Strādāt mazos, pārbaudāmos soļos; katram uzdevumam definēt mērķi un pieņemšanas kritērijus.
+5. TDD ir obligāts: RED — GREEN — REFACTOR. Implementāciju nepiedāvāt pirms attiecīgā testa.
+6. Pirms Git darbībām pārbaudīt zaru un `git status --short`. Nekad neizmantot `git add .`.
+7. Neaiztikt neizsekotus lietotāja failus un materiālus bez skaidras atļaujas.
+8. Neveikt commit, push, PR merge vai zaru dzēšanu bez lietotāja skaidras atļaujas attiecīgajai darbībai.
+9. PR pārskatīt pēc precīza diff; pārbaudīt testus, lint, formatēšanu un CI pirms merge ieteikuma.
+10. Pirms kļūdu labošanas pārbaudīt faktisko kļūdas izvadi.
+11. Neveikt nevajadzīgu arhitektūras pārplānošanu un neieviest mikroservisus MVP.
+12. Nepieņemt, ka darba sludinājumu portāls atļauj scraping. Pārbaudīt piekļuves nosacījumus un nepieciešamās atļaujas.
+13. Neizmantot maksas AI API kā obligātu lietotnes atkarību.
+14. Skaidri nošķirt izpildītos darbus, pārbaudītos faktus, atvērtos jautājumus un ieteikumus.
+15. Prioritāte ir strādājošs, demonstrējams portfolio produkts, nevis bezgalīga dokumentēšana.
 
-# 12. Sākuma instrukcija jaunajam MI
+# 12. Sākuma instrukcija nākamajam MI
 
-Turpini darbu no 10. sadaļā norādītā punkta.
+Pirms turpināt, pārbaudi GitHub aktuālo stāvokli un šo dokumentu. Šī dokumenta Git statusa fiksācija ir datēta; tā neaizstāj jaunu pārbaudi.
 
-Vispirms sagaidi lietotāja rezultātus par Python 3.12 virtuālās vides izveidi un atkarību instalēšanu.
+**Nākamā darbība ir pabeigt dokumentācijas PR**, ievērojot 10. sadaļā noteikto secību. Pēc tam atgriezties pie PR #9. Neveidot jaunu feature zaru un nesākt matching engine implementāciju, kamēr abi PR nav integrēti un lietotājs nav apstiprinājis nākamo izstrādes posmu.
 
-Pēc tam pārbaudi CI konfigurāciju un sāc pirmo TDD ciklu — Vacancy datu modeli.
+Kad sākas jauna funkcija, vispirms izveido un izpildi RED testu. Saglabā visus lietotāja failus, esošos zarus un iepriekšējo darbu.
 
-Neatkārto jau paveikto plānošanu un neprasi lietotājam vēlreiz izskaidrot projekta mērķi vai tehnoloģiju izvēli.
-
-**Galvenais princips: mazāk plānošanas, vairāk strādājoša koda.**
+**Galvenais princips: mazāk plānošanas, vairāk strādājoša koda — bet bez TDD, Git disciplīnas un kvalitātes vārtu apiešanas.**
 
 # 13. 2026-12-27 status and MVP source strategy
 
