@@ -253,7 +253,7 @@ Katram funkcionālam uzdevumam ir trīs posmi. **Pirmajā posmā vienlaikus past
 5. Merge veikt tikai pēc lietotāja atsevišķa apstiprinājuma un sekmīgām nepieciešamajām pārbaudēm.
 
 **B. Funkcionalitātes plūsma**
-1. Atsevišķi izveidot funkcionalitātes zaru no tā brīža jaunākā `main`.
+1. Pirms dokumentācijas PR merge atsevišķi izveidot funkcionalitātes zaru no **tā paša precīzā `main` commit**, no kura izveidots dokumentācijas zars. Abus zarus var attīstīt paralēli, bet tie paliek pilnībā atsevišķi.
 2. Uzrakstīt attiecīgā uzdevuma testus pirms implementācijas.
 3. Izpildīt testus un apstiprināt, ka tie neizdodas paredzētā iemesla dēļ — RED.
 4. RED testus iekomitēt atsevišķā commit tikai funkcionalitātes zarā.
@@ -292,7 +292,7 @@ Katram funkcionālam uzdevumam ir trīs posmi. **Pirmajā posmā vienlaikus past
 ## Pašreizējā GitHub integrācijas secība (2026-12-27)
 
 1. **PR #12 — BOM labojums**: priekšnosacījums, lai `pyproject.toml` būtu parsējams uz pašreizējā `main`. PR ir atvērts un nav mergeots. Tā CI testu posma problēma saistīta ar to, ka `main` vēl nav testu kopas; CI pielāgošana nav veikta un pirms tās nepieciešama atsevišķa saskaņošana.
-2. **PR #11 — dokumentācija**: atvērts zars `docs/job-sources-and-mvp-scope`, kas ietver `WORKING_AGREEMENTS.md`, šo nodošanas dokumentu un MVP prasību dokumentu. Šis PR jāatjaunina ar šeit fiksēto trīsdaļīgo procesu, jāpārbauda CI un jāintegrē tikai pēc lietotāja apstiprinājuma.
+2. **PR #11 — dokumentācija**: atvērts zars `docs/job-sources-and-mvp-scope`, kas ietver `WORKING_AGREEMENTS.md`, šo nodošanas dokumentu un MVP prasību dokumentu. Šis PR tagad ir papildināts ar trīsdaļīgo procesu un atsevišķu dokumentācijas/RED darba plūsmu; jāpārbauda CI un to drīkst integrēt tikai pēc lietotāja apstiprinājuma.
 3. **PR #9 — Vacancy modelis**: atvērts zars `feat/hybrid-matcher-and-nva`; tajā ir validēts Vacancy modelis un tā testi. PR jāatjaunina pret aktuālo `main` pēc dokumentācijas integrācijas, jāpārbauda testi un CI un jāintegrē tikai pēc lietotāja apstiprinājuma.
 4. Tikai pēc šo izmaiņu integrācijas un lokālā `main` sinhronizācijas veidot jaunu funkcionalitātes zaru nākamajam matching engine uzdevumam. Šajā jaunajā zarā vispirms jāizveido RED testi; implementāciju nedrīkst rakstīt pirms RED rezultāta pārbaudes.
 
