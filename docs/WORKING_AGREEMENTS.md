@@ -149,3 +149,25 @@ The repository history and documentation must allow another developer to underst
 - Approval to plan a source does not grant permission to crawl, copy, republish, or reuse its content. Verify each provider's terms and obtain any required permission before enabling automated collection.
 - The MVP does not require all planned portals to be live. Prioritize one permitted live source and a reusable adapter contract; clearly labelled fixtures may demonstrate additional adapters.
 - Keep source-specific code isolated so additional providers can be implemented later without changing the canonical Vacancy model or matching engine.
+
+## 7. Documentation map and source of truth
+
+This file is the authoritative reference for **how the project owner and AI assistant work together**. It records collaboration rules and explicitly agreed development practices. It is not intended to replace the project handover, product requirements, architecture decisions, or backlog.
+
+Keep the following project documents aligned with these working agreements:
+
+- **`docs/PROJECT_HANDOVER.md` — project handover and AI-agent context.** This is the main transfer document for another AI agent or developer. It summarizes the product goal, current implementation and GitHub state, architecture, decisions, constraints, open questions, priorities, and next steps. Update it when project status or important decisions change.
+- **`docs/requirements/MVP_CV_JOB_MATCHING_AND_SOURCES.md` — product requirements and MVP scope.** This records the agreed user journey, acceptance criteria, source priorities, constraints, and what is in or out of MVP scope. Update it when product requirements or scope decisions change.
+- **Backlog and planning documents under `docs/backlog/` and the GitHub Project — work tracking.** These record planned tasks, priorities, follow-ups, technical debt, and delivery status. When work is deferred, create or update a specific backlog item rather than leaving an informal note only in chat.
+- **Other focused documents under `docs/` — specialist detail.** Keep detailed architecture, source research, testing, operational, and decision records in their relevant focused documents when such documents exist. Link them from the handover document where they are important for understanding or continuing the project.
+
+### Documentation maintenance rules
+
+1. When a new collaboration or development-process agreement is explicitly accepted, record it in this file, `docs/WORKING_AGREEMENTS.md`.
+2. When a product requirement, MVP boundary, acceptance criterion, or source priority changes, update the relevant requirements document.
+3. When implementation status, branch/PR state, architecture decisions, blockers, or next steps change materially, update `docs/PROJECT_HANDOVER.md` so another AI agent can resume work without relying on chat history.
+4. When a decision affects more than one document, update the relevant documents together and keep their statements consistent. Add cross-references instead of duplicating long explanations.
+5. Treat chat as the place where decisions may be discussed, but treat the updated repository documentation as the durable project record. Do not claim an agreement or status is documented until the corresponding file change has been committed.
+6. If documents appear to conflict, do not silently choose one: identify the conflict, check the latest owner-approved decision, and update the affected documents.
+
+**Authority and purpose:** `WORKING_AGREEMENTS.md` governs the collaboration and development process; the requirements documents govern agreed product scope; `PROJECT_HANDOVER.md` provides the consolidated project context and current handover state. These documents complement one another and must remain consistent.
