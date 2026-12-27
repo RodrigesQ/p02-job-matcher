@@ -80,3 +80,16 @@ The repository history and documentation must allow another developer to underst
 - Which requirements or backlog item it addresses.
 - How the change was tested.
 - What work can follow next.
+
+
+## 5. External job-source integrations and crawlers
+
+- Every job portal is treated as an independent source adapter. Source-specific collection and parsing must remain separate from the canonical domain model and matching engine.
+- Prefer documented APIs, feeds, or explicitly permitted exports. Automated HTML collection is allowed only after the source's terms and access conditions have been reviewed and the intended use is permitted.
+- Do not assume that a publicly viewable vacancy page grants permission for automated collection, reuse, or republication. A robots.txt file is guidance, not a substitute for legal permission.
+- Never bypass authentication, paywalls, CAPTCHAs, rate limits, or other access controls; do not rely on undocumented/private endpoints without authorization.
+- Use conservative request rates, bounded retries, timeouts, source attribution, original vacancy URLs, and collection timestamps.
+- Collect only the fields needed by the product. Keep source provenance and deduplicate using source identifiers/URLs where possible.
+- Parser tests must use saved, non-sensitive fixtures; the test suite must not require live portal access or network availability.
+- NVA CVVP is the first source to evaluate for the Latvian MVP. CV.lv is a candidate subject to access/API verification. Any other portal, including CVMarket.lv, requires a separate terms/permission review before automated collection.
+- If a source cannot be used within the permitted conditions and project timebox, document the limitation and use clearly labelled fixture data for demonstrations rather than implying that live collection works.
