@@ -239,15 +239,64 @@ Neuzskatīt plānotu vai dokumentētu funkciju par ieviestu, kamēr to neapstipr
 
 # 10. Integrācijas secība un nākamie soļi
 
-Lietotājs ir skaidri noteicis šādu secību:
+## Obligātais trīsdaļīgais darba process
 
-1. **Vispirms dokumentācijas PR.** Pabeigt un pārskatīt zara `docs/job-sources-and-mvp-scope` izmaiņas. Pārbaudīt, ka PR ietver tikai paredzētos trīs dokumentācijas failus, pārbaudīt CI un iesniegt PR uz `main`. Merge tikai pēc lietotāja atsevišķa apstiprinājuma.
-2. **Pēc dokumentācijas PR — atgriezties pie PR #9.** Pārbaudīt aktuālo `main`, lokālo stāvokli un PR atšķirības. Atjaunināt `feat/hybrid-matcher-and-nva` pret aktuālo `main` ar drošu, pārbaudītu paņēmienu. Saglabāt visas lietotāja lokālās izmaiņas un neizsekotos failus. Atrisināt konfliktus tikai pēc to apskates. Atkārtoti palaist testus un CI. Merge tikai pēc lietotāja atsevišķa apstiprinājuma.
-3. **Tikai pēc abu PR integrēšanas** izveidot jaunu feature zaru no atjauninātā `main` nākamajam matching engine darbam. Tas ir nākamais izstrādes solis, nevis otra projekta vai koda versija.
+Katram funkcionālam uzdevumam ir trīs posmi. **Pirmajā posmā vienlaikus pastāv divas atsevišķas darba plūsmas:** dokumentācijas zars, kura pārbaudītās izmaiņas paredzētas integrācijai `main`, un atsevišķs funkcionalitātes zars, kurā vispirms tiek sagatavoti un pārbaudīti RED testi. RED testi nekad netiek integrēti `main`.
 
-Esošos zarus nedzēst automātiski. Dzēšanu apsvērt tikai pēc merge un pārbaudes, ar lietotāja atļauju.
+### 1. posms — dokumentācija un atsevišķs RED izstrādes zars
 
-Pēc integrācijas sākt MVP pa maziem, pārbaudāmiem uzdevumiem. Matching engine izstrādei obligāts TDD cikls: vispirms uzrakstīt testu un parādīt RED rezultātu, tad minimāli ieviest GREEN risinājumu, pēc tam REFACTOR. Nekad vienā solī nerakstīt gan testus, gan implementāciju.
+**A. Dokumentācijas plūsma**
+1. Pārbaudīt jaunāko attālo `main` un izveidot no tā atsevišķu dokumentācijas zaru.
+2. Atjaunināt attiecīgos apstiprinātos dokumentus un pārbaudīt to savstarpējo konsekvenci.
+3. Dokumentācijas zaram jāietver tikai dokumentācijas izmaiņas, nevis funkcionalitātes kods vai RED testi.
+4. Izveidot atsevišķu dokumentācijas PR uz `main`, pārbaudīt diff un CI.
+5. Merge veikt tikai pēc lietotāja atsevišķa apstiprinājuma un sekmīgām nepieciešamajām pārbaudēm.
+
+**B. Funkcionalitātes plūsma**
+1. Atsevišķi izveidot funkcionalitātes zaru no tā brīža jaunākā `main`.
+2. Uzrakstīt attiecīgā uzdevuma testus pirms implementācijas.
+3. Izpildīt testus un apstiprināt, ka tie neizdodas paredzētā iemesla dēļ — RED.
+4. RED testus iekomitēt atsevišķā commit tikai funkcionalitātes zarā.
+5. RED stāvokli nedrīkst integrēt `main`; dokumentācijas un funkcionalitātes PR vienmēr ir atsevišķi.
+
+**Obligātā sinhronizācija pirms GREEN**
+1. Pēc dokumentācijas PR integrācijas iegūt jaunāko `origin/main`, atjaunot lokālo `main` un pārbaudīt, ka lokālais un attālais zars sakrīt.
+2. Salīdzināt funkcionalitātes zaru ar atjaunināto `main` un apskatīt visas jaunās izmaiņas, tostarp citu līdzstrādnieku veiktās.
+3. Iekļaut jaunāko `main` funkcionalitātes zarā, izmantojot situācijai piemērotu merge vai rebase. Konfliktus pārbaudīt un atrisināt apzināti.
+4. Atkārtoti izpildīt RED testus un pārliecināties, ka tie joprojām neizdodas paredzētā iemesla dēļ.
+5. Tikai pēc šīs pārbaudes sākt implementāciju.
+
+### 2. posms — GREEN un REFACTOR
+
+- Ieviest minimālo kodu, kas izpilda RED testus.
+- Izpildīt attiecīgos testus un apstiprināt GREEN.
+- Iekomitēt implementāciju atsevišķi no RED testiem.
+- Izpildīt pilnu attiecīgo testu kopu, Ruff lint un formatēšanas pārbaudes.
+- Pēc GREEN izvērtēt REFACTOR. Ja refaktorē, to iekomitēt atsevišķi un atkārtoti izpildīt pārbaudes. Ja atliek, izveidot konkrētu backlog/technical-debt ierakstu.
+
+### 3. posms — pārskatīšana un integrācija
+
+1. Pārskatīt pilnu PR diff, mainītos failus, commit vēsturi, testus un CI.
+2. Tieši pirms merge vēlreiz iegūt jaunāko `origin/main` un salīdzināt to ar funkcionalitātes zaru. Ja `main` ir mainījies, vispirms iekļaut šīs izmaiņas funkcionalitātes zarā un atkārtot nepieciešamās pārbaudes.
+3. Integrēt funkcionalitāti tikai tad, kad visi nepieciešamie testi un kvalitātes pārbaudes ir zaļas un lietotājs ir devis atsevišķu merge atļauju.
+4. Pēc merge atjaunot lokālo `main`, pārbaudīt tā sakritību ar `origin/main` un apstiprināt, ka paredzētais merge commit ir lokāli pieejams.
+5. Nākamo funkcionalitātes zaru veidot tikai no pārbaudīta, atjaunināta `main`.
+6. Jebkura zara dzēšanai nepieciešama atsevišķa lietotāja atļauja.
+
+### CI noteikumi RED un dokumentācijas posmā
+
+- RED testi var izraisīt testu CI kļūmi funkcionalitātes zarā. Tā ir apzināta TDD stadija, un šo kļūmi nedrīkst slēpt vai apiet.
+- Dokumentācijas vai konfigurācijas zarā, kurā vispār nav testu failu, CI drīkst skaidri izlaist pytest/coverage posmu, norādot, ka nav testu, ko izpildīt.
+- Ja testu faili eksistē, tie vienmēr jāizpilda; īstas testu kļūmes nedrīkst slēpt ar `continue-on-error`, testu atspējošanu vai vājākām pārbaudēm.
+
+## Pašreizējā GitHub integrācijas secība (2026-12-27)
+
+1. **PR #12 — BOM labojums**: priekšnosacījums, lai `pyproject.toml` būtu parsējams uz pašreizējā `main`. PR ir atvērts un nav mergeots. Tā CI testu posma problēma saistīta ar to, ka `main` vēl nav testu kopas; CI pielāgošana nav veikta un pirms tās nepieciešama atsevišķa saskaņošana.
+2. **PR #11 — dokumentācija**: atvērts zars `docs/job-sources-and-mvp-scope`, kas ietver `WORKING_AGREEMENTS.md`, šo nodošanas dokumentu un MVP prasību dokumentu. Šis PR jāatjaunina ar šeit fiksēto trīsdaļīgo procesu, jāpārbauda CI un jāintegrē tikai pēc lietotāja apstiprinājuma.
+3. **PR #9 — Vacancy modelis**: atvērts zars `feat/hybrid-matcher-and-nva`; tajā ir validēts Vacancy modelis un tā testi. PR jāatjaunina pret aktuālo `main` pēc dokumentācijas integrācijas, jāpārbauda testi un CI un jāintegrē tikai pēc lietotāja apstiprinājuma.
+4. Tikai pēc šo izmaiņu integrācijas un lokālā `main` sinhronizācijas veidot jaunu funkcionalitātes zaru nākamajam matching engine uzdevumam. Šajā jaunajā zarā vispirms jāizveido RED testi; implementāciju nedrīkst rakstīt pirms RED rezultāta pārbaudes.
+
+Neviens PR nav automātiski apstiprināts merge. Neveikt merge, commit, push vai zaru dzēšanu bez atbilstošas lietotāja atļaujas. Pirms katras lokālas Git darbības atkārtoti pārbaudīt `git status --short` un neaiztikt neizsekotus lietotāja materiālus.
 
 # 11. Darba noteikumi nākamajam MI
 
@@ -261,6 +310,8 @@ Pēc integrācijas sākt MVP pa maziem, pārbaudāmiem uzdevumiem. Matching engi
 6. Pirms Git darbībām pārbaudīt zaru un `git status --short`. Nekad neizmantot `git add .`.
 7. Neaiztikt neizsekotus lietotāja failus un materiālus bez skaidras atļaujas.
 8. Neveikt commit, push, PR merge vai zaru dzēšanu bez lietotāja skaidras atļaujas attiecīgajai darbībai.
+9. Dokumentācijas un funkcionalitātes darbiem vienmēr izmantot atsevišķus zarus un PR. RED testi drīkst atrasties tikai funkcionalitātes zarā, nekad `main`.
+10. Pēc katras `main` integrācijas atjaunot un pārbaudīt lokālo `main`; pirms GREEN un pirms funkcionalitātes merge salīdzināt darba zaru ar jaunāko `main` un iekļaut visas jaunās izmaiņas.
 9. PR pārskatīt pēc precīza diff; pārbaudīt testus, lint, formatēšanu un CI pirms merge ieteikuma.
 10. Pirms kļūdu labošanas pārbaudīt faktisko kļūdas izvadi.
 11. Neveikt nevajadzīgu arhitektūras pārplānošanu un neieviest mikroservisus MVP.
@@ -273,7 +324,7 @@ Pēc integrācijas sākt MVP pa maziem, pārbaudāmiem uzdevumiem. Matching engi
 
 Pirms turpināt, pārbaudi GitHub aktuālo stāvokli un šo dokumentu. Šī dokumenta Git statusa fiksācija ir datēta; tā neaizstāj jaunu pārbaudi.
 
-**Nākamā darbība ir pabeigt dokumentācijas PR**, ievērojot 10. sadaļā noteikto secību. Pēc tam atgriezties pie PR #9. Neveidot jaunu feature zaru un nesākt matching engine implementāciju, kamēr abi PR nav integrēti un lietotājs nav apstiprinājis nākamo izstrādes posmu.
+**Nākamā darbība ir pabeigt dokumentācijas PR #11**, ievērojot 10. sadaļā noteikto secību un atsevišķi atrisinot PR #12 CI priekšnosacījumu. Pēc dokumentācijas integrācijas atjaunot lokālo `main`, sinhronizēt PR #9 zaru ar jaunāko `main` un atkārtoti pārbaudīt tā testus un CI. Matching engine jaunam uzdevumam neveidot implementāciju pirms atsevišķā funkcionalitātes zarā uzrakstīti un RED režīmā pārbaudīti testi.
 
 Kad sākas jauna funkcija, vispirms izveido un izpildi RED testu. Saglabā visus lietotāja failus, esošos zarus un iepriekšējo darbu.
 
