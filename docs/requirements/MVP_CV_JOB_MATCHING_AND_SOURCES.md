@@ -111,3 +111,24 @@ A second live source is a stretch goal within the three-day timebox. Clearly lab
 - Confirm the actual state of the existing hybrid matcher and application interface.
 - Decide the smallest reliable CV file-format scope based on current implementation and available time.
 - Obtain project-owner review and approval before treating this proposed scope as final.
+
+
+## 9. Owner-approved source roadmap and deliberately limited MVP scope
+
+The project owner has confirmed that **NVA CVVP, CV.lv, and CVMarket.lv** belong in the planned source strategy. This is product-scope approval to design for these sources; it is not permission from the providers to automate collection or republish their content.
+
+### MVP source scope
+
+- Implement the shared source-adapter interface and canonical Vacancy mapping.
+- Prioritize one permitted live integration, with NVA CVVP first.
+- The three-day MVP does not require live integrations for all three portals.
+- CV.lv and CVMarket.lv must be represented as planned extension points in the architecture/roadmap. Their specific API, feed, export, permission, and terms must be verified before live collection is enabled.
+- If an additional adapter is useful for demonstrating extensibility, use a small saved fixture and label it clearly as sample/demo data. Never present fixture records as live vacancies.
+
+### Future expansion
+
+After the portfolio MVP, the architecture should allow independent adapters for CV.lv, CVMarket.lv, and further providers. Future iterations may add broader source coverage, scheduled collection, more robust deduplication, monitoring, retry policies, richer parsing, and production deployment. These are not blockers for the first demonstrable release.
+
+### MVP acceptance priority
+
+A complete and presentable workflow from CV/profile input to ranked vacancies with explanations is more important than maximizing the number of live vacancy portals. The code structure must make future source additions straightforward without requiring changes to the canonical Vacancy model or matching engine.
