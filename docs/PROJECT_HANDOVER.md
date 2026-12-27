@@ -430,3 +430,20 @@ A second live portal is a stretch goal, not a reason to compromise access rules 
 - Whether CV.lv offers an authorized free retrieval mechanism or grants permission for the intended use.
 - Which CV file formats are required for the first demonstrable version; avoid expanding parsing scope beyond what can be tested reliably.
 - Whether the current matching implementation already supports the target end-to-end workflow.
+
+
+# 14. Owner-approved MVP scope clarification — 2026-12-27
+
+The project owner confirms that CVMarket.lv should remain an explicitly planned future source alongside NVA CVVP and CV.lv. This is approval to include CVMarket in the product's source strategy and extensible architecture; it is **not** a statement that automated scraping, republication, or any particular access method is permitted by CVMarket.
+
+## MVP versus future completeness
+
+The MVP goal is a working, polished, demonstrable model of the complete user journey, not a fully comprehensive production-grade vacancy aggregation service. The first release should prove that the architecture can accept multiple sources and that one permitted live source can feed the CV-to-matching workflow.
+
+- NVA CVVP is the first live-source priority, subject to access/terms verification.
+- CV.lv and CVMarket.lv are approved as planned source integrations in the roadmap and architecture. Their live automated access methods must be verified separately before use.
+- Within the three-day MVP timebox, do not require all three portals to be live. Implement the common source-adapter contract so new portals can be added later. Where useful, demonstrate an additional adapter with clearly labelled fixture/sample data; never describe fixtures as live portal data.
+- A portal-specific adapter can be added in a later iteration without changing the canonical Vacancy model, matching engine, or UI contract.
+- Future expansion may add more sources, richer extraction, scheduling, deduplication improvements, monitoring, and production hardening. These are explicitly outside the minimum MVP acceptance criteria unless already nearly complete.
+
+The intended design is extensible from the start, while implementation remains deliberately small and focused for the portfolio deadline.
