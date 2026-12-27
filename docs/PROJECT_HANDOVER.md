@@ -410,3 +410,20 @@ The MVP goal is a working, polished, demonstrable model of the complete user jou
 - Future expansion may add more sources, richer extraction, scheduling, deduplication improvements, monitoring, and production hardening. These are explicitly outside the minimum MVP acceptance criteria unless already nearly complete.
 
 The intended design is extensible from the start, while implementation remains deliberately small and focused for the portfolio deadline.
+
+# 15. Technical debt backlog — deferred items
+
+## TD-001 — Consolidate pytest configuration
+
+- **Status:** Deferred; not an MVP blocker.
+- **Priority:** Low; schedule after the MVP end-to-end workflow is working.
+- **Problem:** Pytest settings are defined in both `pytest.ini` and `pyproject.toml`. Local test execution has reported that the configuration in `pyproject.toml` is ignored because `pytest.ini` takes precedence.
+- **Impact:** Duplicate configuration can drift over time and make it unclear which settings are actually active.
+- **Required work:** Choose one authoritative configuration location, move the required settings there, and remove the duplicate configuration. Preserve the current test discovery, `pythonpath`, coverage measurement, and reporting behavior.
+- **Acceptance criteria:**
+  1. Pytest reads configuration from one authoritative file only.
+  2. The duplicate-configuration warning is gone.
+  3. All existing tests still pass.
+  4. Coverage and Ruff checks remain successful.
+  5. GitHub Actions CI remains green.
+- **Implementation note:** Handle this as a separate maintenance task/commit after the MVP core workflow; do not expand the current Vacancy model PR solely to address this warning.
