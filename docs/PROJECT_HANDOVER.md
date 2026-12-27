@@ -366,3 +366,67 @@ Pēc tam pārbaudi CI konfigurāciju un sāc pirmo TDD ciklu — Vacancy datu mo
 Neatkārto jau paveikto plānošanu un neprasi lietotājam vēlreiz izskaidrot projekta mērķi vai tehnoloģiju izvēli.
 
 **Galvenais princips: mazāk plānošanas, vairāk strādājoša koda.**
+
+# 13. 2026-12-27 status and MVP source strategy
+
+This section is a dated update. Where earlier sections describe the initial project setup or say that the source integration, code, or tests have not yet been implemented, use this section and the current repository state as the newer reference. Re-verify all status claims before the next handover.
+
+## Current implementation checkpoint
+
+- The open pull request #9 adds the validated `Vacancy` domain model: https://github.com/RodrigesQ/p02-job-matcher/pull/9
+- The PR description reports 10 passing unit tests, Ruff checks, and formatting checks. The tests currently collected are all in `tests/unit/test_vacancy.py` and cover required/optional fields, country-code validation/normalization, and salary-range validation.
+- These 10 test cases validate the vacancy domain model only. They do not demonstrate that job-source collection, CV parsing, persistence, the matching workflow, or the UI are complete.
+- A 100% coverage result previously observed applies to the small measured codebase; it is not evidence of complete product or integration coverage.
+- PR #9 must be reviewed, its CI verified, and merged only with the project owner's explicit approval.
+
+## MVP user journey
+
+The target demonstrable workflow is:
+
+1. The user provides a CV or structured skills profile.
+2. The application extracts or accepts relevant skills and experience.
+3. The application obtains job vacancies from permitted Latvian sources.
+4. Each source adapter maps source data into the canonical `Vacancy` model.
+5. The application removes or identifies duplicates and stores normalized vacancies.
+6. The matching engine ranks vacancies against the user profile and provides an understandable explanation for each result.
+7. The user can inspect the original vacancy using its source link.
+
+The MVP should prioritize this complete end-to-end workflow over adding many partially working sources or optional features.
+
+## Job-source priorities
+
+1. **Primary source: NVA CV and Vacancy Portal (CVVP)** — public vacancy search: https://cvvp.nva.gov.lv/#/pub/vakances/saraksts. This is the first source to investigate and implement, subject to verification of the portal's terms and permitted automated access.
+2. **Candidate source: CV.lv / CV-Online** — investigate whether a documented, free read API, feed, export, or written permission for automated collection exists. Do not treat an API intended for importing vacancies into CV.lv as a public API for retrieving vacancies from it.
+3. **Other source: only after access review** — CVMarket.lv and other portals must not be crawled unless their terms or written permission allow the intended automated collection and reuse. If permission is unclear or automation is prohibited, exclude the source from live collection.
+
+No free public read API has been confirmed for CV.lv or the other candidate portals as of this update. This is an open research item, not a settled technical fact; verify with the provider before implementation.
+
+## Source adapter and crawler requirements
+
+- Use one isolated adapter per source; source-specific selectors, HTTP handling, and parsing must not leak into domain or matching logic.
+- All adapters return validated canonical `Vacancy` objects through the same interface.
+- Prefer documented APIs, feeds, or explicitly permitted data exports where available. Use HTML crawling only when the source's terms and access rules permit it.
+- Before enabling a crawler, review the source terms, robots guidance, technical access restrictions, and any applicable permission requirements. A robots.txt entry alone is not legal permission.
+- Do not bypass authentication, paywalls, CAPTCHAs, rate limits, or other access controls. Do not use private or undocumented endpoints where their use is not authorized.
+- Apply conservative request rates, timeouts, retries with limits, and clear error handling. Identify the crawler responsibly where appropriate.
+- Preserve source name, source vacancy identifier when available, original URL, and collection timestamp. Keep attribution and source provenance with each vacancy.
+- Collect only fields needed for matching and display. Avoid collecting candidate personal data or unrelated page content.
+- Make crawlers resilient to missing or changed fields; a source failure must not break other adapters or the application.
+- Test parsers with saved, non-sensitive HTML fixtures. Unit and integration tests must not depend on live portals or network availability.
+
+## Three-day delivery timebox
+
+The target is a demonstrable MVP within three days, subject to the actual state of the code and source access:
+
+- **Day 1:** review PR #9 and current implementation; verify NVA CVVP access conditions; implement and test the first permitted source adapter and canonical vacancy mapping; assess whether a second live source is feasible.
+- **Day 2:** complete the CV/profile input path and hybrid matching workflow; connect collected vacancies to ranking and explanations; add focused unit and integration tests.
+- **Day 3:** complete the minimum usable interface, error/empty states, end-to-end demonstration, README/run instructions, CI checks, and documentation review.
+
+A second live portal is a stretch goal, not a reason to compromise access rules or jeopardize the end-to-end MVP. If a second source cannot be used lawfully or reliably within the timebox, demonstrate the adapter contract with clearly labelled fixture data and document the limitation. Never present fixture data as live vacancies.
+
+## Open decisions to verify
+
+- What automated access methods are permitted by NVA CVVP, and whether a documented feed/API is available.
+- Whether CV.lv offers an authorized free retrieval mechanism or grants permission for the intended use.
+- Which CV file formats are required for the first demonstrable version; avoid expanding parsing scope beyond what can be tested reliably.
+- Whether the current matching implementation already supports the target end-to-end workflow.
