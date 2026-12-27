@@ -199,7 +199,7 @@ Operētājsistēma: Windows. Shell: Windows PowerShell 5.1.
 
 Projekta lokālā mape:
 
-`C:\\Users\\rodri\\OneDrive\\Documents\\Portfolio_2026\\02-job-matcher`
+`C:\Users\rodri\OneDrive\Documents\Portfolio_2026\02-job-matcher`
 
 Projektam izvēlēta Python 3.12 vide. Lietotāja lokālajā terminālī iepriekš redzēta aktīva virtuālā vide `(.venv)`; lokālo vides stāvokli pirms turpmākām darbībām pārbauda pats lietotājs.
 
