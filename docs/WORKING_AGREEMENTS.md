@@ -93,3 +93,13 @@ The repository history and documentation must allow another developer to underst
 - Parser tests must use saved, non-sensitive fixtures; the test suite must not require live portal access or network availability.
 - NVA CVVP is the first source to evaluate for the Latvian MVP. CV.lv is a candidate subject to access/API verification. Any other portal, including CVMarket.lv, requires a separate terms/permission review before automated collection.
 - If a source cannot be used within the permitted conditions and project timebox, document the limitation and use clearly labelled fixture data for demonstrations rather than implying that live collection works.
+
+
+## 6. MVP scope and planned source roadmap
+
+- The MVP is a working, presentable end-to-end demonstration, not a fully comprehensive production-grade vacancy aggregation platform.
+- NVA CVVP is the first live-source priority, subject to verification of permitted access.
+- CV.lv and CVMarket.lv are accepted as planned future source integrations and must be represented in the source roadmap/adapter architecture.
+- Approval to plan a source does not grant permission to crawl, copy, republish, or reuse its content. Verify each provider's terms and obtain any required permission before enabling automated collection.
+- The MVP does not require all planned portals to be live. Prioritize one permitted live source and a reusable adapter contract; clearly labelled fixtures may demonstrate additional adapters.
+- Keep source-specific code isolated so additional providers can be implemented later without changing the canonical Vacancy model or matching engine.
