@@ -112,7 +112,7 @@ Every functional increment follows the three parts below. **Part 1 contains two 
 6. Merge documentation into `main` only after the required checks pass.
 
 **Workstream B — feature branch with RED tests only:**
-1. Create a separate feature branch from the latest `main`; never work directly on `main`.
+1. Before the documentation PR is merged, create a dedicated feature branch from the **same exact `main` commit** used as the documentation branch base. The two branches are independent and may be worked on in parallel; never work directly on `main`.
 2. Write the tests for the agreed functional increment before production implementation.
 3. Run the tests and verify that they fail for the intended reason.
 4. Commit the RED tests separately on the feature branch. The branch may be red at this stage.
