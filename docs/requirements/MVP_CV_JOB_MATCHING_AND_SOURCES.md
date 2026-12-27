@@ -1,7 +1,7 @@
 # MVP Requirements: CV-Based Job Matching and Vacancy Sources
 
-**Status:** Proposed for project-owner review  
-**Updated:** 2026-12-27  
+**Status:** Proposed for project-owner review
+**Updated:** 2026-12-27
 **Scope:** Three-day MVP delivery target
 
 ## 1. Product outcome
