@@ -110,7 +110,9 @@ The product also serves as a professional portfolio project demonstrating softwa
 
 **Expected outcome:** Application records and activity history remain available for job-search reporting.
 
-## 7. Journey: NVA diary preparation
+## 7. Journey: NVA diary preparation (post-MVP)
+
+**Delivery priority:** Planned after the first demonstrable MVP. This journey is not a first-release acceptance requirement.
 
 **Goal:** Prepare a reviewable job-search activity diary.
 
@@ -178,7 +180,7 @@ Related documents:
 - `docs/requirements/product-vision.md`
 - `docs/requirements/functional-requirements.md`
 - `docs/requirements/non-functional-requirements.md`
-- `docs/requirements/mvp-scope.md`
+- `docs/requirements/MVP_CV_JOB_MATCHING_AND_SOURCES.md`
 - `docs/requirements/requirements-traceability.md`
 - `docs/backlog/issues/E01-02.md`
 - `docs/features/`
