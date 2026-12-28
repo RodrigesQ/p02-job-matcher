@@ -237,7 +237,7 @@
       "title": "Define local storage and architecture decisions",
       "epicId": "E02",
       "priority": "P1",
-      "status": "Product backlog",
+      "status": "Done",
       "bodyFile": "docs/backlog/issues/E02-05.md",
       "dependsOn": [
         "E02-04"
@@ -248,7 +248,7 @@
       "title": "Prioritize job sources",
       "epicId": "E03",
       "priority": "P1",
-      "status": "Done",
+      "status": "Product backlog",
       "bodyFile": "docs/backlog/issues/E03-01.md",
       "dependsOn": [
         "E02-05"
