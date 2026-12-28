@@ -272,20 +272,17 @@ Quantitative targets for collection reliability, processing time, and matching q
 
 ## 9. MVP Scope Boundaries
 
-The MVP should prioritize a usable local application with:
+The first demonstrable MVP is a narrow, end-to-end local workflow:
 
-- A selected initial set of Latvian and international vacancy sources.
-- Vacancy normalization and duplicate detection.
-- Candidate profile management.
-- Rule-based and AI-assisted matching with a fallback.
-- Application history.
-- NVA diary PDF generation based on the supplied example.
-- Basic extended PDF reporting.
-- Automated tests and CI.
+- One permitted live vacancy source (prioritize the NVA open-data CSV after verifying the dataset and its reuse conditions).
+- One reliable candidate CV/profile input path, with unsupported formats clearly reported.
+- Normalized vacancy records with source provenance and original vacancy links.
+- Explainable hybrid matching with a deterministic fallback that works without a paid AI service.
+- A usable view of ranked vacancy results.
 
-The full list of potential vacancy sources, advanced AI capabilities, complex analytics, and complete web deployment may be delivered incrementally.
+Additional live sources (including CV.lv and CVMarket.lv), application-history enhancements, NVA diary PDF generation, extended reports and advanced AI are roadmap capabilities, not blockers for the first demonstration. A source's presence on the roadmap does not grant permission to collect or republish its data.
 
-The final MVP boundary will be agreed after functional and non-functional requirements are documented.
+The detailed three-day MVP boundary and source conditions are maintained in `docs/requirements/MVP_CV_JOB_MATCHING_AND_SOURCES.md`. This product vision remains Draft / Pending review; the scope wording does not constitute final owner approval.
 
 ## 10. Assumptions and Open Questions
 
@@ -306,7 +303,8 @@ The final MVP boundary will be agreed after functional and non-functional requir
 - `docs/backlog/backlog.json`
 - `docs/backlog/epics/E01.md`
 - `docs/backlog/issues/E01-01.md`
-- `docs/features/multi-source-job-matcher.feature`
+- `docs/features/vacancy_sources.feature`
+- `docs/requirements/MVP_CV_JOB_MATCHING_AND_SOURCES.md`
 - `docs/requirements/`
 
 ## 12. Approval
