@@ -248,7 +248,7 @@
       "title": "Prioritize job sources",
       "epicId": "E03",
       "priority": "P1",
-      "status": "Product backlog",
+      "status": "Done",
       "bodyFile": "docs/backlog/issues/E03-01.md",
       "dependsOn": [
         "E02-05"
@@ -303,7 +303,7 @@
       "title": "Define canonical vacancy schema",
       "epicId": "E04",
       "priority": "P1",
-      "status": "Product backlog",
+      "status": "Done",
       "bodyFile": "docs/backlog/issues/E04-01.md",
       "dependsOn": [
         "E03-05"
@@ -776,7 +776,7 @@
       "title": "Configure automated CI checks",
       "epicId": "E12",
       "priority": "P1",
-      "status": "Product backlog",
+      "status": "Done",
       "bodyFile": "docs/backlog/issues/E12-04.md",
       "dependsOn": [
         "E12-03"
