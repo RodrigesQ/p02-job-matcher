@@ -2,7 +2,7 @@
 
 **Mērķis:** nodot citam MI visu būtisko kontekstu par projektu, līdzšinējiem lēmumiem un pašreizējo izstrādes stāvokli, lai darbu varētu turpināt bez atkārtotas plānošanas.
 
-**Pēdējais atjauninājums:** 2026-12-27
+**Pēdējais atjauninājums:** 2026-12-28
 
 ---
 
@@ -119,7 +119,7 @@ Testēšanas principi:
 - Nedrīkst būt obligāta atkarība no reāliem darba sludinājumu portāliem vai Gemini API.
 - Neuzstādīt patvaļīgu testu pārklājuma procentu, pirms nav jēgpilna bāzes līmeņa.
 
-Pirmais TDD uzdevums: **Vacancy kanoniskais datu modelis.**
+Pirmais TDD uzdevums — **Vacancy kanoniskais datu modelis** — ir pabeigts un integrēts PR #9. Nākamais funkcionālais izstrādes solis jāizvēlas no pašreizējā backlog pēc `main` sinhronizācijas un konkrētā uzdevuma RED testu izveides.
 
 Sākotnējie testu gadījumi:
 - obligātie lauki;
@@ -203,21 +203,20 @@ Projekta lokālā mape:
 
 Projektam izvēlēta Python 3.12 vide. Lietotāja lokālajā terminālī iepriekš redzēta aktīva virtuālā vide `(.venv)`; lokālo vides stāvokli pirms turpmākām darbībām pārbauda pats lietotājs.
 
-**Git stāvoklis, kas pēdējo reizi apstiprināts 2026-12-27:**
+**Git stāvoklis, kas pārbaudīts 2026-12-28 (šis ieraksts aizstāj novecojušos Git statusa aprakstus iepriekšējās sadaļās):**
 
-- Aktīvais lokālais zars: `feat/hybrid-matcher-and-nva`.
-- Lokālā zara HEAD: `2641e87` (`docs: define project documentation publication policy`).
-- Lokālais zars sakrīt ar `origin/feat/hybrid-matcher-and-nva`.
-- Atvērts PR #9: https://github.com/RodrigesQ/p02-job-matcher/pull/9
-- PR #9 mērķis ir `main`; tas pievieno validētu `Vacancy` domēna modeli un ar to saistītos testus.
-- PR #9 CI pēdējā pārbaudē bija veiksmīgs. PR nav mergeots.
-- Atsevišķs dokumentācijas zars: `docs/job-sources-and-mvp-scope`. Tas ir balstīts uz `main` un ietver tikai dokumentācijas izmaiņas: šo nodošanas dokumentu, darba vienošanās un MVP prasību dokumentu.
+- PR #9 (`feat/hybrid-matcher-and-nva`) ir apvienots ar `main`; `Vacancy` domēna modelis un tā unit testi ir integrēti.
+- PR #10, #11 un #12 ir apvienoti ar `main`.
+- Lokālais `main` tika sinhronizēts ar `origin/main` uz commit `2887901` pirms dokumentācijas integrācijas zara izveides.
+- Pašreizējais dokumentācijas zars: `docs/integrate-project-documentation`.
+- PR #13: https://github.com/RodrigesQ/p02-job-matcher/pull/13 — dokumentācijas integrācijas PR; sākotnējā CI pārbaude bija veiksmīga; PR vēl nav apvienots.
+- PR #13 sākotnējais dokumentācijas commit: `ce38eaa`. Vēlākie labojumi tiek veikti šajā pašā PR zarā.
 
 **Svarīgi par lokālajiem failiem:** 2026-12-27 `git status --short` uzrādīja vairākus neizsekotus lietotāja failus un mapes, tostarp `Japaerverš MD failos/`, `docs-audit-context.txt`, `docs-for-review.zip`, `docs/backlog/`, `docs/requirements/`, `scripts/` un `technology-review-input.txt`. Šis saraksts ir konkrētā brīža fiksācija, nevis garantēts pašreizējais pilnais saraksts. Šos materiālus nedrīkst dzēst, pārrakstīt, pārvietot, ignorēt, pievienot commit vai citādi mainīt bez lietotāja skaidras atļaujas. Pirms katras lokālas Git darbības atkārtoti pārbaudīt `git status --short`. Nekad neizmantot `git add .`.
 
 # 9. Pašreizējais tehniskais progress
 
-**Repozitorijā jau ieviests (PR #9 zarā, vēl nav mergeots):**
+**Repozitorijā jau ieviests un integrēts ar `main` (PR #9):**
 
 - Projekta Python pakotnes sākotnējā struktūra.
 - Kanoniskais `Vacancy` Pydantic domēna modelis failā `src/job_matcher/domain/vacancy.py`.
