@@ -1,799 +1,812 @@
-﻿{
-    "schemaVersion":  "1.0",
-    "repository":  "RodrigesQ/p02-job-matcher",
-    "project":  {
-                    "owner":  "RodrigesQ",
-                    "number":  4,
-                    "title":  "P02 Job Matcher - Plan"
-                },
-    "priorities":  [
-                       "P0",
-                       "P1",
-                       "P2"
-                   ],
-    "statuses":  [
-                     "New issues",
-                     "Icebox",
-                     "Product backlog",
-                     "Sprint Backlog",
-                     "In progress",
-                     "Review/QA",
-                     "Done"
-                 ],
-    "epics":  [
-                  {
-                      "id":  "E01",
-                      "title":  "Product vision \u0026 requirements",
-                      "priority":  "P0",
-                      "status":  "Product backlog",
-                      "bodyFile":  "docs/backlog/epics/E01.md"
-                  },
-                  {
-                      "id":  "E02",
-                      "title":  "Architecture \u0026 technology decisions",
-                      "priority":  "P1",
-                      "status":  "Product backlog",
-                      "bodyFile":  "docs/backlog/epics/E02.md"
-                  },
-                  {
-                      "id":  "E03",
-                      "title":  "Job source integrations",
-                      "priority":  "P1",
-                      "status":  "Product backlog",
-                      "bodyFile":  "docs/backlog/epics/E03.md"
-                  },
-                  {
-                      "id":  "E04",
-                      "title":  "Job data normalization",
-                      "priority":  "P1",
-                      "status":  "Product backlog",
-                      "bodyFile":  "docs/backlog/epics/E04.md"
-                  },
-                  {
-                      "id":  "E05",
-                      "title":  "Deduplication \u0026 job lifecycle",
-                      "priority":  "P1",
-                      "status":  "Product backlog",
-                      "bodyFile":  "docs/backlog/epics/E05.md"
-                  },
-                  {
-                      "id":  "E06",
-                      "title":  "CV \u0026 skills profile",
-                      "priority":  "P1",
-                      "status":  "Product backlog",
-                      "bodyFile":  "docs/backlog/epics/E06.md"
-                  },
-                  {
-                      "id":  "E07",
-                      "title":  "Hybrid job matching",
-                      "priority":  "P1",
-                      "status":  "Product backlog",
-                      "bodyFile":  "docs/backlog/epics/E07.md"
-                  },
-                  {
-                      "id":  "E08",
-                      "title":  "AI integration \u0026 fallback",
-                      "priority":  "P1",
-                      "status":  "Product backlog",
-                      "bodyFile":  "docs/backlog/epics/E08.md"
-                  },
-                  {
-                      "id":  "E09",
-                      "title":  "Search, filtering \u0026 user workflow",
-                      "priority":  "P1",
-                      "status":  "Product backlog",
-                      "bodyFile":  "docs/backlog/epics/E09.md"
-                  },
-                  {
-                      "id":  "E10",
-                      "title":  "NVA diary \u0026 reporting",
-                      "priority":  "P1",
-                      "status":  "Product backlog",
-                      "bodyFile":  "docs/backlog/epics/E10.md"
-                  },
-                  {
-                      "id":  "E11",
-                      "title":  "Quality, security \u0026 observability",
-                      "priority":  "P1",
-                      "status":  "Product backlog",
-                      "bodyFile":  "docs/backlog/epics/E11.md"
-                  },
-                  {
-                      "id":  "E12",
-                      "title":  "DevOps, CI/CD \u0026 documentation",
-                      "priority":  "P1",
-                      "status":  "Product backlog",
-                      "bodyFile":  "docs/backlog/epics/E12.md"
-                  }
-              ],
-    "issues":  [
-                   {
-                       "id":  "E01-01",
-                       "title":  "Define product vision and objectives",
-                       "epicId":  "E01",
-                       "priority":  "P0",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E01-01.md",
-                       "dependsOn":  [
-
-                                     ]
-                   },
-                   {
-                       "id":  "E01-02",
-                       "title":  "Define target users and user journeys",
-                       "epicId":  "E01",
-                       "priority":  "P0",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E01-02.md",
-                       "dependsOn":  [
-                                         "E01-01"
-                                     ]
-                   },
-                   {
-                       "id":  "E01-03",
-                       "title":  "Define functional requirements",
-                       "epicId":  "E01",
-                       "priority":  "P0",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E01-03.md",
-                       "dependsOn":  [
-                                         "E01-01",
-                                         "E01-02"
-                                     ]
-                   },
-                   {
-                       "id":  "E01-04",
-                       "title":  "Define non-functional requirements",
-                       "epicId":  "E01",
-                       "priority":  "P0",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E01-04.md",
-                       "dependsOn":  [
-                                         "E01-01"
-                                     ]
-                   },
-                   {
-                       "id":  "E01-05",
-                       "title":  "Define MVP scope and exclusions",
-                       "epicId":  "E01",
-                       "priority":  "P0",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E01-05.md",
-                       "dependsOn":  [
-                                         "E01-03",
-                                         "E01-04"
-                                     ]
-                   },
-                   {
-                       "id":  "E01-06",
-                       "title":  "Expand Gherkin feature specifications",
-                       "epicId":  "E01",
-                       "priority":  "P0",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E01-06.md",
-                       "dependsOn":  [
-                                         "E01-03",
-                                         "E01-04",
-                                         "E01-05"
-                                     ]
-                   },
-                   {
-                       "id":  "E01-07",
-                       "title":  "Define acceptance criteria and traceability",
-                       "epicId":  "E01",
-                       "priority":  "P0",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E01-07.md",
-                       "dependsOn":  [
-                                         "E01-03",
-                                         "E01-04",
-                                         "E01-06"
-                                     ]
-                   },
-                   {
-                       "id":  "E02-01",
-                       "title":  "Define system architecture",
-                       "epicId":  "E02",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E02-01.md",
-                       "dependsOn":  [
-                                         "E01-07"
-                                     ]
-                   },
-                   {
-                       "id":  "E02-02",
-                       "title":  "Define component boundaries",
-                       "epicId":  "E02",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E02-02.md",
-                       "dependsOn":  [
-                                         "E02-01"
-                                     ]
-                   },
-                   {
-                       "id":  "E02-03",
-                       "title":  "Design domain and data model",
-                       "epicId":  "E02",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E02-03.md",
-                       "dependsOn":  [
-                                         "E02-02"
-                                     ]
-                   },
-                   {
-                       "id":  "E02-04",
-                       "title":  "Evaluate and select technology stack",
-                       "epicId":  "E02",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E02-04.md",
-                       "dependsOn":  [
-                                         "E02-03"
-                                     ]
-                   },
-                   {
-                       "id":  "E02-05",
-                       "title":  "Define local storage and architecture decisions",
-                       "epicId":  "E02",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E02-05.md",
-                       "dependsOn":  [
-                                         "E02-04"
-                                     ]
-                   },
-                   {
-                       "id":  "E03-01",
-                       "title":  "Prioritize job sources",
-                       "epicId":  "E03",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E03-01.md",
-                       "dependsOn":  [
-                                         "E02-05"
-                                     ]
-                   },
-                   {
-                       "id":  "E03-02",
-                       "title":  "Define source integration contracts",
-                       "epicId":  "E03",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E03-02.md",
-                       "dependsOn":  [
-                                         "E03-01"
-                                     ]
-                   },
-                   {
-                       "id":  "E03-03",
-                       "title":  "Design source adapter interface",
-                       "epicId":  "E03",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E03-03.md",
-                       "dependsOn":  [
-                                         "E03-02"
-                                     ]
-                   },
-                   {
-                       "id":  "E03-04",
-                       "title":  "Integrate first priority source",
-                       "epicId":  "E03",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E03-04.md",
-                       "dependsOn":  [
-                                         "E03-03"
-                                     ]
-                   },
-                   {
-                       "id":  "E03-05",
-                       "title":  "Handle source failures and access limits",
-                       "epicId":  "E03",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E03-05.md",
-                       "dependsOn":  [
-                                         "E03-04"
-                                     ]
-                   },
-                   {
-                       "id":  "E04-01",
-                       "title":  "Define canonical vacancy schema",
-                       "epicId":  "E04",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E04-01.md",
-                       "dependsOn":  [
-                                         "E03-05"
-                                     ]
-                   },
-                   {
-                       "id":  "E04-02",
-                       "title":  "Map source fields to canonical schema",
-                       "epicId":  "E04",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E04-02.md",
-                       "dependsOn":  [
-                                         "E04-01"
-                                     ]
-                   },
-                   {
-                       "id":  "E04-03",
-                       "title":  "Normalize salary location and employment data",
-                       "epicId":  "E04",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E04-03.md",
-                       "dependsOn":  [
-                                         "E04-02"
-                                     ]
-                   },
-                   {
-                       "id":  "E04-04",
-                       "title":  "Normalize skills and descriptions",
-                       "epicId":  "E04",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E04-04.md",
-                       "dependsOn":  [
-                                         "E04-03"
-                                     ]
-                   },
-                   {
-                       "id":  "E04-05",
-                       "title":  "Validate data and track provenance",
-                       "epicId":  "E04",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E04-05.md",
-                       "dependsOn":  [
-                                         "E04-04"
-                                     ]
-                   },
-                   {
-                       "id":  "E05-01",
-                       "title":  "Define vacancy identity and fingerprints",
-                       "epicId":  "E05",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E05-01.md",
-                       "dependsOn":  [
-                                         "E04-05"
-                                     ]
-                   },
-                   {
-                       "id":  "E05-02",
-                       "title":  "Detect exact duplicates",
-                       "epicId":  "E05",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E05-02.md",
-                       "dependsOn":  [
-                                         "E05-01"
-                                     ]
-                   },
-                   {
-                       "id":  "E05-03",
-                       "title":  "Detect probable duplicates",
-                       "epicId":  "E05",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E05-03.md",
-                       "dependsOn":  [
-                                         "E05-02"
-                                     ]
-                   },
-                   {
-                       "id":  "E05-04",
-                       "title":  "Define duplicate resolution rules",
-                       "epicId":  "E05",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E05-04.md",
-                       "dependsOn":  [
-                                         "E05-03"
-                                     ]
-                   },
-                   {
-                       "id":  "E05-05",
-                       "title":  "Track vacancy updates and lifecycle",
-                       "epicId":  "E05",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E05-05.md",
-                       "dependsOn":  [
-                                         "E05-04"
-                                     ]
-                   },
-                   {
-                       "id":  "E06-01",
-                       "title":  "Define candidate profile schema",
-                       "epicId":  "E06",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E06-01.md",
-                       "dependsOn":  [
-                                         "E05-05"
-                                     ]
-                   },
-                   {
-                       "id":  "E06-02",
-                       "title":  "Define CV import requirements",
-                       "epicId":  "E06",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E06-02.md",
-                       "dependsOn":  [
-                                         "E06-01"
-                                     ]
-                   },
-                   {
-                       "id":  "E06-03",
-                       "title":  "Extract candidate skills and experience",
-                       "epicId":  "E06",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E06-03.md",
-                       "dependsOn":  [
-                                         "E06-02"
-                                     ]
-                   },
-                   {
-                       "id":  "E06-04",
-                       "title":  "Define skills taxonomy",
-                       "epicId":  "E06",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E06-04.md",
-                       "dependsOn":  [
-                                         "E06-03"
-                                     ]
-                   },
-                   {
-                       "id":  "E06-05",
-                       "title":  "Enable profile review and editing",
-                       "epicId":  "E06",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E06-05.md",
-                       "dependsOn":  [
-                                         "E06-04"
-                                     ]
-                   },
-                   {
-                       "id":  "E07-01",
-                       "title":  "Define matching criteria",
-                       "epicId":  "E07",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E07-01.md",
-                       "dependsOn":  [
-                                         "E06-05"
-                                     ]
-                   },
-                   {
-                       "id":  "E07-02",
-                       "title":  "Implement deterministic matching rules",
-                       "epicId":  "E07",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E07-02.md",
-                       "dependsOn":  [
-                                         "E07-01"
-                                     ]
-                   },
-                   {
-                       "id":  "E07-03",
-                       "title":  "Define semantic skills similarity",
-                       "epicId":  "E07",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E07-03.md",
-                       "dependsOn":  [
-                                         "E07-02"
-                                     ]
-                   },
-                   {
-                       "id":  "E07-04",
-                       "title":  "Define combined matching score",
-                       "epicId":  "E07",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E07-04.md",
-                       "dependsOn":  [
-                                         "E07-03"
-                                     ]
-                   },
-                   {
-                       "id":  "E07-05",
-                       "title":  "Explain matching results and skills gaps",
-                       "epicId":  "E07",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E07-05.md",
-                       "dependsOn":  [
-                                         "E07-04"
-                                     ]
-                   },
-                   {
-                       "id":  "E08-01",
-                       "title":  "Define AI integration boundary",
-                       "epicId":  "E08",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E08-01.md",
-                       "dependsOn":  [
-                                         "E07-05"
-                                     ]
-                   },
-                   {
-                       "id":  "E08-02",
-                       "title":  "Evaluate AI providers and models",
-                       "epicId":  "E08",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E08-02.md",
-                       "dependsOn":  [
-                                         "E08-01"
-                                     ]
-                   },
-                   {
-                       "id":  "E08-03",
-                       "title":  "Define prompts and structured outputs",
-                       "epicId":  "E08",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E08-03.md",
-                       "dependsOn":  [
-                                         "E08-02"
-                                     ]
-                   },
-                   {
-                       "id":  "E08-04",
-                       "title":  "Integrate AI matching",
-                       "epicId":  "E08",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E08-04.md",
-                       "dependsOn":  [
-                                         "E08-03"
-                                     ]
-                   },
-                   {
-                       "id":  "E08-05",
-                       "title":  "Implement and evaluate deterministic fallback",
-                       "epicId":  "E08",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E08-05.md",
-                       "dependsOn":  [
-                                         "E08-04"
-                                     ]
-                   },
-                   {
-                       "id":  "E09-01",
-                       "title":  "Define vacancy search workflow",
-                       "epicId":  "E09",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E09-01.md",
-                       "dependsOn":  [
-                                         "E08-05"
-                                     ]
-                   },
-                   {
-                       "id":  "E09-02",
-                       "title":  "Implement filtering and sorting",
-                       "epicId":  "E09",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E09-02.md",
-                       "dependsOn":  [
-                                         "E09-01"
-                                     ]
-                   },
-                   {
-                       "id":  "E09-03",
-                       "title":  "Define vacancy detail presentation",
-                       "epicId":  "E09",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E09-03.md",
-                       "dependsOn":  [
-                                         "E09-02"
-                                     ]
-                   },
-                   {
-                       "id":  "E09-04",
-                       "title":  "Define saved vacancies and shortlist",
-                       "epicId":  "E09",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E09-04.md",
-                       "dependsOn":  [
-                                         "E09-03"
-                                     ]
-                   },
-                   {
-                       "id":  "E09-05",
-                       "title":  "Define application tracking workflow",
-                       "epicId":  "E09",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E09-05.md",
-                       "dependsOn":  [
-                                         "E09-04"
-                                     ]
-                   },
-                   {
-                       "id":  "E10-01",
-                       "title":  "Analyse NVA diary template",
-                       "epicId":  "E10",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E10-01.md",
-                       "dependsOn":  [
-                                         "E09-05"
-                                     ]
-                   },
-                   {
-                       "id":  "E10-02",
-                       "title":  "Define job-search activity data model",
-                       "epicId":  "E10",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E10-02.md",
-                       "dependsOn":  [
-                                         "E10-01"
-                                     ]
-                   },
-                   {
-                       "id":  "E10-03",
-                       "title":  "Define NVA field validation",
-                       "epicId":  "E10",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E10-03.md",
-                       "dependsOn":  [
-                                         "E10-02"
-                                     ]
-                   },
-                   {
-                       "id":  "E10-04",
-                       "title":  "Generate NVA diary PDF",
-                       "epicId":  "E10",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E10-04.md",
-                       "dependsOn":  [
-                                         "E10-03"
-                                     ]
-                   },
-                   {
-                       "id":  "E10-05",
-                       "title":  "Define and generate extended reports",
-                       "epicId":  "E10",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E10-05.md",
-                       "dependsOn":  [
-                                         "E10-04"
-                                     ]
-                   },
-                   {
-                       "id":  "E11-01",
-                       "title":  "Define testing strategy",
-                       "epicId":  "E11",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E11-01.md",
-                       "dependsOn":  [
-                                         "E10-05"
-                                     ]
-                   },
-                   {
-                       "id":  "E11-02",
-                       "title":  "Define unit and integration test coverage",
-                       "epicId":  "E11",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E11-02.md",
-                       "dependsOn":  [
-                                         "E11-01"
-                                     ]
-                   },
-                   {
-                       "id":  "E11-03",
-                       "title":  "Define end-to-end test scenarios",
-                       "epicId":  "E11",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E11-03.md",
-                       "dependsOn":  [
-                                         "E11-02"
-                                     ]
-                   },
-                   {
-                       "id":  "E11-04",
-                       "title":  "Define privacy and security controls",
-                       "epicId":  "E11",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E11-04.md",
-                       "dependsOn":  [
-                                         "E11-03"
-                                     ]
-                   },
-                   {
-                       "id":  "E11-05",
-                       "title":  "Define logging performance and resilience",
-                       "epicId":  "E11",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E11-05.md",
-                       "dependsOn":  [
-                                         "E11-04"
-                                     ]
-                   },
-                   {
-                       "id":  "E12-01",
-                       "title":  "Define Git branching and PR workflow",
-                       "epicId":  "E12",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E12-01.md",
-                       "dependsOn":  [
-                                         "E11-05"
-                                     ]
-                   },
-                   {
-                       "id":  "E12-02",
-                       "title":  "Configure project labels and milestones",
-                       "epicId":  "E12",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E12-02.md",
-                       "dependsOn":  [
-                                         "E12-01"
-                                     ]
-                   },
-                   {
-                       "id":  "E12-03",
-                       "title":  "Define GitHub Projects Kanban workflow",
-                       "epicId":  "E12",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E12-03.md",
-                       "dependsOn":  [
-                                         "E12-02"
-                                     ]
-                   },
-                   {
-                       "id":  "E12-04",
-                       "title":  "Configure automated CI checks",
-                       "epicId":  "E12",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E12-04.md",
-                       "dependsOn":  [
-                                         "E12-03"
-                                     ]
-                   },
-                   {
-                       "id":  "E12-05",
-                       "title":  "Prepare release and developer documentation",
-                       "epicId":  "E12",
-                       "priority":  "P1",
-                       "status":  "Product backlog",
-                       "bodyFile":  "docs/backlog/issues/E12-05.md",
-                       "dependsOn":  [
-                                         "E12-04"
-                                     ]
-                   }
-               ]
+{
+  "schemaVersion": "1.0",
+  "repository": "RodrigesQ/p02-job-matcher",
+  "project": {
+    "owner": "RodrigesQ",
+    "number": 4,
+    "title": "P02 Job Matcher - Plan"
+  },
+  "priorities": [
+    "P0",
+    "P1",
+    "P2"
+  ],
+  "statuses": [
+    "New issues",
+    "Icebox",
+    "Product backlog",
+    "Sprint Backlog",
+    "In progress",
+    "Review/QA",
+    "Done"
+  ],
+  "epics": [
+    {
+      "id": "E01",
+      "title": "Product vision & requirements",
+      "priority": "P0",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/epics/E01.md"
+    },
+    {
+      "id": "E02",
+      "title": "Architecture & technology decisions",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/epics/E02.md"
+    },
+    {
+      "id": "E03",
+      "title": "Job source integrations",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/epics/E03.md"
+    },
+    {
+      "id": "E04",
+      "title": "Job data normalization",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/epics/E04.md"
+    },
+    {
+      "id": "E05",
+      "title": "Deduplication & job lifecycle",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/epics/E05.md"
+    },
+    {
+      "id": "E06",
+      "title": "CV & skills profile",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/epics/E06.md"
+    },
+    {
+      "id": "E07",
+      "title": "Hybrid job matching",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/epics/E07.md"
+    },
+    {
+      "id": "E08",
+      "title": "AI integration & fallback",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/epics/E08.md"
+    },
+    {
+      "id": "E09",
+      "title": "Search, filtering & user workflow",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/epics/E09.md"
+    },
+    {
+      "id": "E10",
+      "title": "NVA diary & reporting",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/epics/E10.md"
+    },
+    {
+      "id": "E11",
+      "title": "Quality, security & observability",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/epics/E11.md"
+    },
+    {
+      "id": "E12",
+      "title": "DevOps, CI/CD & documentation",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/epics/E12.md"
+    }
+  ],
+  "issues": [
+    {
+      "id": "E01-01",
+      "title": "Define product vision and objectives",
+      "epicId": "E01",
+      "priority": "P0",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E01-01.md",
+      "dependsOn": []
+    },
+    {
+      "id": "E01-02",
+      "title": "Define target users and user journeys",
+      "epicId": "E01",
+      "priority": "P0",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E01-02.md",
+      "dependsOn": [
+        "E01-01"
+      ]
+    },
+    {
+      "id": "E01-03",
+      "title": "Define functional requirements",
+      "epicId": "E01",
+      "priority": "P0",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E01-03.md",
+      "dependsOn": [
+        "E01-01",
+        "E01-02"
+      ]
+    },
+    {
+      "id": "E01-04",
+      "title": "Define non-functional requirements",
+      "epicId": "E01",
+      "priority": "P0",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E01-04.md",
+      "dependsOn": [
+        "E01-01"
+      ]
+    },
+    {
+      "id": "E01-05",
+      "title": "Define MVP scope and exclusions",
+      "epicId": "E01",
+      "priority": "P0",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E01-05.md",
+      "dependsOn": [
+        "E01-03",
+        "E01-04"
+      ]
+    },
+    {
+      "id": "E01-06",
+      "title": "Expand Gherkin feature specifications",
+      "epicId": "E01",
+      "priority": "P0",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E01-06.md",
+      "dependsOn": [
+        "E01-03",
+        "E01-04",
+        "E01-05"
+      ]
+    },
+    {
+      "id": "E01-07",
+      "title": "Define acceptance criteria and traceability",
+      "epicId": "E01",
+      "priority": "P0",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E01-07.md",
+      "dependsOn": [
+        "E01-03",
+        "E01-04",
+        "E01-06"
+      ]
+    },
+    {
+      "id": "E02-01",
+      "title": "Define system architecture",
+      "epicId": "E02",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E02-01.md",
+      "dependsOn": [
+        "E01-07"
+      ]
+    },
+    {
+      "id": "E02-02",
+      "title": "Define component boundaries",
+      "epicId": "E02",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E02-02.md",
+      "dependsOn": [
+        "E02-01"
+      ]
+    },
+    {
+      "id": "E02-03",
+      "title": "Design domain and data model",
+      "epicId": "E02",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E02-03.md",
+      "dependsOn": [
+        "E02-02"
+      ]
+    },
+    {
+      "id": "E02-04",
+      "title": "Evaluate and select technology stack",
+      "epicId": "E02",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E02-04.md",
+      "dependsOn": [
+        "E02-03"
+      ]
+    },
+    {
+      "id": "E02-05",
+      "title": "Define local storage and architecture decisions",
+      "epicId": "E02",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E02-05.md",
+      "dependsOn": [
+        "E02-04"
+      ]
+    },
+    {
+      "id": "E03-01",
+      "title": "Prioritize job sources",
+      "epicId": "E03",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E03-01.md",
+      "dependsOn": [
+        "E02-05"
+      ]
+    },
+    {
+      "id": "E03-02",
+      "title": "Define source integration contracts",
+      "epicId": "E03",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E03-02.md",
+      "dependsOn": [
+        "E03-01"
+      ]
+    },
+    {
+      "id": "E03-03",
+      "title": "Design source adapter interface",
+      "epicId": "E03",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E03-03.md",
+      "dependsOn": [
+        "E03-02"
+      ]
+    },
+    {
+      "id": "E03-04",
+      "title": "Integrate first priority source",
+      "epicId": "E03",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E03-04.md",
+      "dependsOn": [
+        "E03-03"
+      ]
+    },
+    {
+      "id": "E03-05",
+      "title": "Handle source failures and access limits",
+      "epicId": "E03",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E03-05.md",
+      "dependsOn": [
+        "E03-04"
+      ]
+    },
+    {
+      "id": "E04-01",
+      "title": "Define canonical vacancy schema",
+      "epicId": "E04",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E04-01.md",
+      "dependsOn": [
+        "E03-05"
+      ]
+    },
+    {
+      "id": "E04-02",
+      "title": "Map source fields to canonical schema",
+      "epicId": "E04",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E04-02.md",
+      "dependsOn": [
+        "E04-01"
+      ]
+    },
+    {
+      "id": "E04-03",
+      "title": "Normalize salary location and employment data",
+      "epicId": "E04",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E04-03.md",
+      "dependsOn": [
+        "E04-02"
+      ]
+    },
+    {
+      "id": "E04-04",
+      "title": "Normalize skills and descriptions",
+      "epicId": "E04",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E04-04.md",
+      "dependsOn": [
+        "E04-03"
+      ]
+    },
+    {
+      "id": "E04-05",
+      "title": "Validate data and track provenance",
+      "epicId": "E04",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E04-05.md",
+      "dependsOn": [
+        "E04-04"
+      ]
+    },
+    {
+      "id": "E05-01",
+      "title": "Define vacancy identity and fingerprints",
+      "epicId": "E05",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E05-01.md",
+      "dependsOn": [
+        "E04-05"
+      ]
+    },
+    {
+      "id": "E05-02",
+      "title": "Detect exact duplicates",
+      "epicId": "E05",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E05-02.md",
+      "dependsOn": [
+        "E05-01"
+      ]
+    },
+    {
+      "id": "E05-03",
+      "title": "Detect probable duplicates",
+      "epicId": "E05",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E05-03.md",
+      "dependsOn": [
+        "E05-02"
+      ]
+    },
+    {
+      "id": "E05-04",
+      "title": "Define duplicate resolution rules",
+      "epicId": "E05",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E05-04.md",
+      "dependsOn": [
+        "E05-03"
+      ]
+    },
+    {
+      "id": "E05-05",
+      "title": "Track vacancy updates and lifecycle",
+      "epicId": "E05",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E05-05.md",
+      "dependsOn": [
+        "E05-04"
+      ]
+    },
+    {
+      "id": "E06-01",
+      "title": "Define candidate profile schema",
+      "epicId": "E06",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E06-01.md",
+      "dependsOn": [
+        "E05-05"
+      ]
+    },
+    {
+      "id": "E06-02",
+      "title": "Define CV import requirements",
+      "epicId": "E06",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E06-02.md",
+      "dependsOn": [
+        "E06-01"
+      ]
+    },
+    {
+      "id": "E06-03",
+      "title": "Extract candidate skills and experience",
+      "epicId": "E06",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E06-03.md",
+      "dependsOn": [
+        "E06-02"
+      ]
+    },
+    {
+      "id": "E06-04",
+      "title": "Define skills taxonomy",
+      "epicId": "E06",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E06-04.md",
+      "dependsOn": [
+        "E06-03"
+      ]
+    },
+    {
+      "id": "E06-05",
+      "title": "Enable profile review and editing",
+      "epicId": "E06",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E06-05.md",
+      "dependsOn": [
+        "E06-04"
+      ]
+    },
+    {
+      "id": "E07-01",
+      "title": "Define matching criteria",
+      "epicId": "E07",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E07-01.md",
+      "dependsOn": [
+        "E06-05"
+      ]
+    },
+    {
+      "id": "E07-02",
+      "title": "Implement deterministic matching rules",
+      "epicId": "E07",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E07-02.md",
+      "dependsOn": [
+        "E07-01"
+      ]
+    },
+    {
+      "id": "E07-03",
+      "title": "Define semantic skills similarity",
+      "epicId": "E07",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E07-03.md",
+      "dependsOn": [
+        "E07-02"
+      ]
+    },
+    {
+      "id": "E07-04",
+      "title": "Define combined matching score",
+      "epicId": "E07",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E07-04.md",
+      "dependsOn": [
+        "E07-03"
+      ]
+    },
+    {
+      "id": "E07-05",
+      "title": "Explain matching results and skills gaps",
+      "epicId": "E07",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E07-05.md",
+      "dependsOn": [
+        "E07-04"
+      ]
+    },
+    {
+      "id": "E08-01",
+      "title": "Define AI integration boundary",
+      "epicId": "E08",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E08-01.md",
+      "dependsOn": [
+        "E07-05"
+      ]
+    },
+    {
+      "id": "E08-02",
+      "title": "Evaluate AI providers and models",
+      "epicId": "E08",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E08-02.md",
+      "dependsOn": [
+        "E08-01"
+      ]
+    },
+    {
+      "id": "E08-03",
+      "title": "Define prompts and structured outputs",
+      "epicId": "E08",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E08-03.md",
+      "dependsOn": [
+        "E08-02"
+      ]
+    },
+    {
+      "id": "E08-04",
+      "title": "Integrate AI matching",
+      "epicId": "E08",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E08-04.md",
+      "dependsOn": [
+        "E08-03"
+      ]
+    },
+    {
+      "id": "E08-05",
+      "title": "Implement and evaluate deterministic fallback",
+      "epicId": "E08",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E08-05.md",
+      "dependsOn": [
+        "E08-04"
+      ]
+    },
+    {
+      "id": "E09-01",
+      "title": "Define vacancy search workflow",
+      "epicId": "E09",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E09-01.md",
+      "dependsOn": [
+        "E08-05"
+      ]
+    },
+    {
+      "id": "E09-02",
+      "title": "Implement filtering and sorting",
+      "epicId": "E09",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E09-02.md",
+      "dependsOn": [
+        "E09-01"
+      ]
+    },
+    {
+      "id": "E09-03",
+      "title": "Define vacancy detail presentation",
+      "epicId": "E09",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E09-03.md",
+      "dependsOn": [
+        "E09-02"
+      ]
+    },
+    {
+      "id": "E09-04",
+      "title": "Define saved vacancies and shortlist",
+      "epicId": "E09",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E09-04.md",
+      "dependsOn": [
+        "E09-03"
+      ]
+    },
+    {
+      "id": "E09-05",
+      "title": "Define application tracking workflow",
+      "epicId": "E09",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E09-05.md",
+      "dependsOn": [
+        "E09-04"
+      ]
+    },
+    {
+      "id": "E10-01",
+      "title": "Analyse NVA diary template",
+      "epicId": "E10",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E10-01.md",
+      "dependsOn": [
+        "E09-05"
+      ]
+    },
+    {
+      "id": "E10-02",
+      "title": "Define job-search activity data model",
+      "epicId": "E10",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E10-02.md",
+      "dependsOn": [
+        "E10-01"
+      ]
+    },
+    {
+      "id": "E10-03",
+      "title": "Define NVA field validation",
+      "epicId": "E10",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E10-03.md",
+      "dependsOn": [
+        "E10-02"
+      ]
+    },
+    {
+      "id": "E10-04",
+      "title": "Generate NVA diary PDF",
+      "epicId": "E10",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E10-04.md",
+      "dependsOn": [
+        "E10-03"
+      ]
+    },
+    {
+      "id": "E10-05",
+      "title": "Define and generate extended reports",
+      "epicId": "E10",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E10-05.md",
+      "dependsOn": [
+        "E10-04"
+      ]
+    },
+    {
+      "id": "E11-01",
+      "title": "Define testing strategy",
+      "epicId": "E11",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E11-01.md",
+      "dependsOn": [
+        "E10-05"
+      ]
+    },
+    {
+      "id": "E11-02",
+      "title": "Define unit and integration test coverage",
+      "epicId": "E11",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E11-02.md",
+      "dependsOn": [
+        "E11-01"
+      ]
+    },
+    {
+      "id": "E11-03",
+      "title": "Define end-to-end test scenarios",
+      "epicId": "E11",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E11-03.md",
+      "dependsOn": [
+        "E11-02"
+      ]
+    },
+    {
+      "id": "E11-04",
+      "title": "Define privacy and security controls",
+      "epicId": "E11",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E11-04.md",
+      "dependsOn": [
+        "E11-03"
+      ]
+    },
+    {
+      "id": "E11-05",
+      "title": "Define logging performance and resilience",
+      "epicId": "E11",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E11-05.md",
+      "dependsOn": [
+        "E11-04"
+      ]
+    },
+    {
+      "id": "E12-01",
+      "title": "Define Git branching and PR workflow",
+      "epicId": "E12",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E12-01.md",
+      "dependsOn": [
+        "E11-05"
+      ]
+    },
+    {
+      "id": "E12-02",
+      "title": "Configure project labels and milestones",
+      "epicId": "E12",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E12-02.md",
+      "dependsOn": [
+        "E12-01"
+      ]
+    },
+    {
+      "id": "E12-03",
+      "title": "Define GitHub Projects Kanban workflow",
+      "epicId": "E12",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E12-03.md",
+      "dependsOn": [
+        "E12-02"
+      ]
+    },
+    {
+      "id": "E12-04",
+      "title": "Configure automated CI checks",
+      "epicId": "E12",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E12-04.md",
+      "dependsOn": [
+        "E12-03"
+      ]
+    },
+    {
+      "id": "E12-05",
+      "title": "Prepare release and developer documentation",
+      "epicId": "E12",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/E12-05.md",
+      "dependsOn": [
+        "E12-04"
+      ]
+    },
+    {
+      "id": "DOC-QA-01",
+      "title": "Documentation encoding and Markdown cleanup",
+      "epicId": "E12",
+      "priority": "P1",
+      "status": "Product backlog",
+      "bodyFile": "docs/backlog/issues/DOC-QA-01.md",
+      "dependsOn": [
+        "E02-01",
+        "E02-02",
+        "E02-03",
+        "E02-04",
+        "E02-05"
+      ]
+    }
+  ]
 }
