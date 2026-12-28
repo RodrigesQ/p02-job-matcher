@@ -52,15 +52,15 @@ A requirement is considered covered by a Gherkin scenario when the scenario veri
 | MVP capability | Related requirement area | Gherkin feature |
 |---|---|---|
 | Local-first operation | NFR-REL, NFR-SEC, NFR-PRIV | To be expanded |
-| Supported vacancy sources | FR-SRC | vacancy_sources.feature |
+| One permitted live vacancy source | FR-SRC | vacancy_sources.feature |
 | Vacancy normalization | FR-DATA | vacancy_data.feature |
 | Duplicate detection | FR-DATA | To be expanded |
 | Candidate profile | FR-PROFILE | candidate_profile.feature |
 | Vacancy browsing and filtering | FR-SEARCH | vacancy_search.feature |
 | Explainable hybrid matching | FR-MATCH | hybrid_matching.feature |
 | Shortlist and tracking | FR-TRACK | application_tracking.feature |
-| NVA diary PDF | FR-REPORT | nva_diary.feature |
-| Extended reports | FR-REPORT | reporting_and_privacy.feature |
+| NVA diary PDF (post-MVP) | FR-REPORT | nva_diary.feature |
+| Extended reports (post-MVP) | FR-REPORT | reporting_and_privacy.feature |
 | Automated quality checks | NFR-TEST, NFR-DEV | To be defined |
 
 ## 5. Gherkin coverage inventory
