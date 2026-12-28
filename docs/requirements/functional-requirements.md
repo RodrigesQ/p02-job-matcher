@@ -14,7 +14,7 @@
 
 This document defines the functional requirements for P02 Job Matcher. It translates the product vision and user journeys into identifiable, testable system capabilities.
 
-The requirements cover vacancy collection, data processing, candidate profiles, hybrid matching, vacancy management, application tracking, NVA diary generation and reporting.
+The requirements cover the complete product roadmap. The first demonstrable MVP prioritizes one permitted live vacancy source, candidate CV/profile input, normalized vacancies, explainable matching and original source links. Application tracking, NVA diary generation and extended reporting remain planned capabilities and are not blockers for the first end-to-end demonstration.
 
 This document defines expected system behaviour. It does not prescribe a final technical architecture or implementation.
 
@@ -22,11 +22,11 @@ This document defines expected system behaviour. It does not prescribe a final t
 
 ### 2.1 Priority levels
 
-- **P0 — Essential:** Required for the agreed MVP.
-- **P1 — Important:** Valuable functionality planned after the essential MVP capabilities or subject to feasibility review.
+- **P0 — Essential:** Required for the first demonstrable end-to-end MVP.
+- **P1 — Planned:** Important product capability, but not a blocker for the first MVP demonstration.
 - **P2 — Optional:** Future enhancement; not required for the initial release.
 
-Priorities are provisional and must be reviewed during MVP scope definition.
+The detailed three-day MVP boundary and source conditions are described in `docs/requirements/MVP_CV_JOB_MATCHING_AND_SOURCES.md`. This functional requirements document describes the broader product roadmap; priorities must remain consistent with that MVP boundary. Its review status remains Draft / Pending review until formally approved.
 
 ### 2.2 Functional areas
 
@@ -56,20 +56,19 @@ The initial source selection shall be determined by feasibility, data accessibil
 - Source status and integration availability can be represented.
 - Unsupported or unavailable sources are not presented as successfully integrated.
 
-### FR-SRC-002 — Multiple vacancy sources
+### FR-SRC-002 — Extensible support for multiple vacancy sources
 
-**Priority:** P0
+**Priority:** P1
 
-The system shall support collecting vacancies from multiple independent sources through source-specific integration components.
+The system should support adding multiple independent vacancy sources through source-specific integration components. The first demonstrable MVP requires only one permitted live source; the adapter contract should allow additional sources to be added later.
 
-Candidate sources include NVA, CV.lv, CVMarket.lv, Visidarbi.lv, SS.com, LinkedIn, Indeed, EURES, Glassdoor, Remote OK, We Work Remotely and employer career pages.
-
-The inclusion of a source in this list does not guarantee technical or legal feasibility.
+Candidate roadmap sources include NVA CVVP, CV.lv and CVMarket.lv. Their inclusion in the roadmap does not establish permission for automated collection or republication.
 
 **Acceptance criteria:**
 - Vacancy records retain their original source reference.
 - Source-specific processing does not require the entire collection workflow to be redesigned.
-- Only sources with an approved and feasible collection method are enabled.
+- Only sources with an individually verified and permitted collection method are enabled.
+- Additional live sources are not required to accept the first MVP.
 
 ### FR-SRC-003 — Source access and failure handling
 
@@ -369,7 +368,7 @@ Initial statuses may include planned, in progress, submitted, interview, offer, 
 
 ### FR-REPORT-001 — Job-search activity data
 
-**Priority:** P0
+**Priority:** P1
 
 The system shall maintain the information required to generate a job-search activity diary based on the user-provided NVA DOCX sample.
 
@@ -395,7 +394,7 @@ The final field set and layout must be confirmed against the supplied sample and
 
 ### FR-REPORT-002 — NVA diary PDF
 
-**Priority:** P0
+**Priority:** P1
 
 The system shall generate an NVA job-search activity diary as a PDF based on the approved interpretation of the supplied DOCX template.
 
